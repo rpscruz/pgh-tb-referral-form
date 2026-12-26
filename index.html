@@ -68,26 +68,7 @@
     .form-textarea {
       width: 100%;
       border: 1px solid #cbd5e1;
-      padding: 2px 4px;
-      font-size: 9.8px;
-      border-radius: 2px;
-      resize: vertical;
-      line-height: 1.22;
-    }
-    .form-select {
-      border: 1px solid #94a3b8;
-      padding: 0.5px 3px;
-      font-size: 9.8px;
-      border-radius: 2px;
-      cursor: pointer;
-    }
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
-      outline: none;
-      background-color: #eff6ff;
-      border-color: var(--pgh-maroon);
-    }
-
-    /* Hospital Checkboxes */
+    /* Hospital Checkboxes (Crisp Square Boxes on Screen & Print) */
     .form-check {
       display: inline-flex;
       align-items: center;
@@ -97,12 +78,31 @@
       vertical-align: middle;
     }
     .form-check input[type="checkbox"] {
-      width: 11.5px;
-      height: 11.5px;
-      accent-color: var(--pgh-maroon);
+      appearance: none;
+      -webkit-appearance: none;
+      width: 11px;
+      height: 11px;
+      border: 1px solid #111827;
+      border-radius: 1px;
+      background-color: #ffffff;
+      display: inline-grid;
+      place-content: center;
+      position: relative;
       cursor: pointer;
       margin: 0;
       flex-shrink: 0;
+    }
+    .form-check input[type="checkbox"]:checked {
+      border-color: var(--pgh-maroon);
+      background-color: #ffffff;
+    }
+    .form-check input[type="checkbox"]:checked::after {
+      content: "";
+      width: 4.5px;
+      height: 7.5px;
+      border: solid var(--pgh-maroon);
+      border-width: 0 1.8px 1.8px 0;
+      transform: rotate(45deg) translate(-0.5px, -0.8px);
     }
 
     /* State Highlights (Screen Only) */
@@ -149,11 +149,16 @@
     }
     .remove-lab-btn:hover { background: #fecaca; }
 
-    /* Print-Only Textarea Mirror (Hidden on Screen, Expands Cleanly on Print) */
-    .print-textarea-mirror {
+    /* Print-Only Mirrors (Hidden on Screen, Rendered Cleanly on Print) */
+    .print-textarea-mirror,
+    .print-date-mirror,
+    .print-diag-mirror,
+    .print-rel-mirror {
       display: none;
       font-family: Arial, Helvetica, sans-serif;
       color: #000;
+    }
+    .print-textarea-mirror {
       white-space: pre-wrap;
       word-break: break-word;
       overflow-wrap: anywhere;
@@ -175,41 +180,61 @@
       margin: 0 !important;
       box-shadow: none !important;
       border-radius: 0 !important;
-      font-size: 8.3px !important;
+      font-size: 8.2px !important;
       line-height: 1.13 !important;
     }
     body.print-measure .print-header-wrap { margin-bottom: 3px !important; position: relative !important; }
-    body.print-measure .print-form-code { position: absolute !important; top: 0 !important; left: 0 !important; margin: 0 !important; font-size: 7.6px !important; }
+    body.print-measure .print-form-code { position: absolute !important; top: 0 !important; left: 0 !important; margin: 0 !important; font-size: 7.5px !important; }
     body.print-measure #pghLogoWrap { width: 48px !important; height: 38px !important; }
     body.print-measure .print-hosp-name { font-size: 12.2px !important; }
-    body.print-measure .print-hosp-sub { font-size: 7.8px !important; line-height: 1.08 !important; }
-    body.print-measure .print-form-title { font-size: 9.8px !important; margin-top: 2px !important; padding: 1.5px 0 !important; }
-    body.print-measure .pgh-sec-title { font-size: 8.5px !important; }
+    body.print-measure .print-hosp-sub { font-size: 7.7px !important; line-height: 1.08 !important; }
+    body.print-measure .print-form-title { font-size: 9.8px !important; margin-top: 2px !important; padding: 1px 0 !important; }
+    body.print-measure .pgh-sec-title { font-size: 8.4px !important; }
     body.print-measure .form-input,
     body.print-measure .form-select {
-      font-size: 8.3px !important;
+      font-size: 8.2px !important;
       line-height: 1.12 !important;
       padding: 0 2px !important;
-      height: 13px !important;
+      height: 12.5px !important;
     }
+    body.print-measure input[type="date"],
+    body.print-measure .diag-result-group > select,
+    body.print-measure .diag-result-group > input,
+    body.print-measure .relation-wrap > select,
+    body.print-measure .relation-wrap > input,
     body.print-measure .form-textarea { display: none !important; }
+    body.print-measure .diag-result-group,
+    body.print-measure .relation-wrap { display: block !important; }
+    body.print-measure .print-date-mirror,
+    body.print-measure .print-diag-mirror,
+    body.print-measure .print-rel-mirror {
+      display: block !important;
+      border-bottom: 0.75px solid #000 !important;
+      min-height: 12.5px !important;
+      font-size: 8.2px !important;
+      line-height: 1.12 !important;
+      padding: 0 2px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
     body.print-measure .print-textarea-mirror {
       display: block !important;
-      font-size: 8.2px !important;
+      font-size: 8.1px !important;
       line-height: 1.15 !important;
       padding: 1px 0 !important;
     }
     body.print-measure .print-textarea-mirror[data-mirror-for="otherHistory"],
-    body.print-measure .print-textarea-mirror[data-mirror-for="peFindings"] { min-height: 30px !important; }
+    body.print-measure .print-textarea-mirror[data-mirror-for="peFindings"] { min-height: 28px !important; }
     body.print-measure .print-textarea-mirror[data-mirror-for="presentTreatment"],
-    body.print-measure .print-textarea-mirror[data-mirror-for="pastIllness"] { min-height: 24px !important; }
-    body.print-measure .print-textarea-mirror[data-mirror-for="pastRemarks"] { min-height: 46px !important; }
+    body.print-measure .print-textarea-mirror[data-mirror-for="pastIllness"] { min-height: 22px !important; }
+    body.print-measure .print-textarea-mirror[data-mirror-for="pastRemarks"] { min-height: 44px !important; }
     body.print-measure .form-check { gap: 2.5px !important; }
-    body.print-measure .form-check input[type="checkbox"] { width: 9.5px !important; height: 9.5px !important; }
+    body.print-measure .form-check input[type="checkbox"] { width: 9px !important; height: 9px !important; border: 0.9px solid #000 !important; border-radius: 0 !important; }
     body.print-measure .form-sheet .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5px !important; }
     body.print-measure .form-sheet .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1px !important; }
     body.print-measure .form-sheet table th,
-    body.print-measure .form-sheet table td { padding: 1.5px 3px !important; font-size: 8.1px !important; }
+    body.print-measure .form-sheet table td { padding: 1.5px 3px !important; font-size: 8px !important; }
     body.print-measure .print-grid-12 { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
     body.print-measure .print-grid-4 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
     body.print-measure .print-grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
@@ -224,10 +249,10 @@
     body.print-measure .print-br { border-right: 1px solid #000 !important; }
     body.print-measure .print-bb-0 { border-bottom: 0 !important; }
     body.print-measure .print-p { padding: 2px 4.5px !important; }
-    body.print-measure .reply-slip-divider { margin: 4px 0 !important; }
+    body.print-measure .reply-slip-divider { margin: 3.5px 0 !important; }
 
     /* =========================================================================
-       PRINT / EXPORT TO PDF STYLES (Full 1-Page Fill, Zero Bottom Dead Space)
+       PRINT / EXPORT TO PDF STYLES (Exact Q-344050 Fidelity, Strict 1-Page Fill)
        ========================================================================= */
     @page {
       size: letter portrait;
@@ -237,9 +262,9 @@
     @media print {
       html, body {
         width: 100% !important;
-        height: 10.50in !important;
+        height: 10.42in !important;
         min-height: 0 !important;
-        max-height: 10.52in !important;
+        max-height: 10.46in !important;
         overflow: hidden !important;
         display: block !important;
         margin: 0 !important;
@@ -254,8 +279,8 @@
         margin: 0 !important;
         display: block !important;
         width: 100% !important;
-        height: 10.50in !important;
-        max-height: 10.52in !important;
+        height: 10.42in !important;
+        max-height: 10.46in !important;
         overflow: hidden !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
@@ -263,27 +288,27 @@
         page-break-after: avoid !important;
       }
 
-      /* Default Full-Page Flex Fill (Expands Stretchable Areas to 10.50in) */
+      /* Default Full-Page Flex Fill (Expands Stretchable Areas to 10.42in) */
       .form-sheet {
         display: flex !important;
         flex-direction: column !important;
         max-width: none !important;
         width: 100% !important;
-        height: 10.50in !important;
-        min-height: 10.50in !important;
-        max-height: 10.52in !important;
+        height: 10.42in !important;
+        min-height: 10.42in !important;
+        max-height: 10.46in !important;
         overflow: hidden !important;
         padding: 0 !important;
         margin: 0 !important;
         box-shadow: none !important;
         border-radius: 0 !important;
-        font-size: 8.3px !important;
+        font-size: 8.2px !important;
         line-height: 1.13 !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
 
-      /* Proportional Scale Mode (Used Only When Content Exceeds 10.50in) */
+      /* Proportional Scale Mode (Used Only When Content Exceeds 10.42in) */
       .form-sheet.print-scaled {
         height: auto !important;
         min-height: 0 !important;
@@ -379,56 +404,86 @@
 
       /* Crisp Hospital Header & Section Titles */
       .print-header-wrap { margin-bottom: 3px !important; position: relative !important; }
-      .print-form-code { position: absolute !important; top: 0 !important; left: 0 !important; margin: 0 !important; font-size: 7.6px !important; }
+      .print-form-code { position: absolute !important; top: 0 !important; left: 0 !important; margin: 0 !important; font-size: 7.5px !important; }
       #pghLogoWrap { width: 48px !important; height: 38px !important; }
       .print-hosp-name { font-size: 12.2px !important; }
-      .print-hosp-sub { font-size: 7.8px !important; line-height: 1.08 !important; }
-      .print-form-title { font-size: 9.8px !important; margin-top: 2px !important; padding: 1.5px 0 !important; }
-      .pgh-sec-title { font-size: 8.5px !important; }
+      .print-hosp-sub { font-size: 7.7px !important; line-height: 1.08 !important; }
+      .print-form-title { font-size: 9.8px !important; margin-top: 2px !important; padding: 1px 0 !important; }
+      .pgh-sec-title { font-size: 8.4px !important; }
 
       .form-input, .form-select {
         background: transparent !important;
         box-shadow: none !important;
-        font-size: 8.3px !important;
+        font-size: 8.2px !important;
         line-height: 1.12 !important;
         padding: 0 2px !important;
         color: #000 !important;
       }
-      .form-input { border-bottom: 0.75px solid #000 !important; border-radius: 0 !important; height: 13px !important; }
+      .form-input { border-bottom: 0.75px solid #000 !important; border-radius: 0 !important; height: 12.5px !important; }
       .form-select {
         border: none !important;
         border-bottom: 0.75px solid #000 !important;
         appearance: none !important;
         -webkit-appearance: none !important;
         border-radius: 0 !important;
-        height: 13px !important;
+        height: 12.5px !important;
       }
+      /* Clean Bordered Table Cells in 6a (No Double Inner Underline) */
+      #pastDrugsBody .form-input { border-bottom: none !important; padding: 0 !important; height: auto !important; }
+
+      /* Seamless Print Mirrors for Dates, Combined Diagnostics & Textareas */
+      input[type="date"],
+      .diag-result-group > select,
+      .diag-result-group > input,
+      .relation-wrap > select,
+      .relation-wrap > input,
       .form-textarea { display: none !important; }
+      .diag-result-group,
+      .relation-wrap { display: block !important; }
+
+      .print-date-mirror,
+      .print-diag-mirror,
+      .print-rel-mirror {
+        display: block !important;
+        border-bottom: 0.75px solid #000 !important;
+        min-height: 12.5px !important;
+        font-size: 8.2px !important;
+        line-height: 1.12 !important;
+        padding: 0 2px !important;
+        color: #000 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
       .print-textarea-mirror {
         display: block !important;
-        font-size: 8.2px !important;
+        font-size: 8.1px !important;
         line-height: 1.15 !important;
         padding: 1px 0 !important;
       }
       .print-textarea-mirror[data-mirror-for="otherHistory"],
-      .print-textarea-mirror[data-mirror-for="peFindings"] { min-height: 30px !important; }
+      .print-textarea-mirror[data-mirror-for="peFindings"] { min-height: 28px !important; }
       .print-textarea-mirror[data-mirror-for="presentTreatment"],
-      .print-textarea-mirror[data-mirror-for="pastIllness"] { min-height: 24px !important; }
-      .print-textarea-mirror[data-mirror-for="pastRemarks"] { min-height: 46px !important; }
+      .print-textarea-mirror[data-mirror-for="pastIllness"] { min-height: 22px !important; }
+      .print-textarea-mirror[data-mirror-for="pastRemarks"] { min-height: 44px !important; }
 
+      /* Sharp Black Square Checkboxes on Print */
       .form-check { gap: 2.5px !important; }
-      .form-check input[type="checkbox"] { width: 9.5px !important; height: 9.5px !important; }
+      .form-check input[type="checkbox"] {
+        width: 9px !important;
+        height: 9px !important;
+        border: 0.9px solid #000 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+      }
+      .form-check input[type="checkbox"]:checked::after {
+        width: 3.8px !important;
+        height: 6.2px !important;
+        border-color: #000 !important;
+        border-width: 0 1.4px 1.4px 0 !important;
+      }
 
       .form-input::placeholder, .form-textarea::placeholder { color: transparent !important; }
-      input[type="date"].empty-date { color: transparent !important; }
-      input[type="date"].empty-date::-webkit-datetime-edit { color: transparent !important; }
-      input[type="date"]::-webkit-calendar-picker-indicator {
-        display: none !important;
-        -webkit-appearance: none !important;
-        opacity: 0 !important;
-        width: 0 !important;
-        margin: 0 !important;
-      }
       select.empty-select { color: transparent !important; }
 
       .field-invalid, .group-invalid, .auto-inferred, .cond-required {
@@ -442,7 +497,7 @@
       /* Balanced Vertical Spacing on Print */
       .form-sheet .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5px !important; }
       .form-sheet .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1px !important; }
-      .form-sheet table th, .form-sheet table td { padding: 1.5px 3px !important; font-size: 8.1px !important; }
+      .form-sheet table th, .form-sheet table td { padding: 1.5px 3px !important; font-size: 8px !important; }
 
       /* Preserve Multi-Column Form Grids on Print */
       .print-grid-12 { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
@@ -459,7 +514,7 @@
       .print-br { border-right: 1px solid #000 !important; }
       .print-bb-0 { border-bottom: 0 !important; }
       .print-p { padding: 2px 4.5px !important; }
-      .reply-slip-divider { margin: 4px 0 !important; }
+      .reply-slip-divider { margin: 3.5px 0 !important; }
     }
   </style>
 </head>
@@ -544,11 +599,12 @@
             <div class="italic text-[9.5px] font-semibold print-hosp-sub">The National University Hospital</div>
             <div class="text-[9.5px] print-hosp-sub">University of the Philippines Manila</div>
             <div class="text-[9px] print-hosp-sub">Taft Avenue, Manila</div>
-            <div class="text-[8.5px] font-semibold print-hosp-sub">"PHIC-Accredited Health Care Provider" &nbsp;&bull;&nbsp; ISO 9001 Certified</div>
+            <div class="text-[8.5px] font-semibold print-hosp-sub">"PHIC-Accredited Health Care Provider"</div>
+            <div class="text-[8.5px] font-semibold print-hosp-sub">ISO 9001 Certified</div>
           </div>
         </div>
 
-        <div class="mt-1.5 text-center font-bold text-[11.5px] tracking-wider uppercase border-y-2 border-black py-0.5 print-form-title">
+        <div class="mt-1.5 text-center font-bold text-[11.5px] tracking-wider uppercase border-b-2 border-black pb-0.5 print-form-title">
           INTRA-HOSPITAL TB REFERRAL FORM
         </div>
       </div>
@@ -651,18 +707,21 @@
             </div>
             <div class="sm:col-span-5 print-col-5 flex items-center gap-1">
               <label for="relationDropdown" class="font-bold whitespace-nowrap">Relation to patient:</label>
-              <select id="relationDropdown" class="form-select flex-1">
-                <option value="">-- Select --</option>
-                <option value="Spouse">Spouse</option>
-                <option value="Parent">Parent</option>
-                <option value="Child">Child</option>
-                <option value="Sibling">Sibling</option>
-                <option value="Guardian">Guardian</option>
-                <option value="Relative">Relative</option>
-                <option value="Friend">Friend</option>
-                <option value="Others">Others</option>
-              </select>
-              <input type="text" id="relationOther" class="form-input w-20 hidden" placeholder="Specify" />
+              <div class="relation-wrap flex items-center gap-1 flex-1 min-w-0">
+                <select id="relationDropdown" class="form-select flex-1">
+                  <option value="">-- Select --</option>
+                  <option value="Spouse">Spouse</option>
+                  <option value="Parent">Parent</option>
+                  <option value="Child">Child</option>
+                  <option value="Sibling">Sibling</option>
+                  <option value="Guardian">Guardian</option>
+                  <option value="Relative">Relative</option>
+                  <option value="Friend">Friend</option>
+                  <option value="Others">Others</option>
+                </select>
+                <input type="text" id="relationOther" class="form-input w-20 hidden" placeholder="Specify" />
+                <div class="print-rel-mirror"></div>
+              </div>
             </div>
           </div>
 
@@ -691,16 +750,19 @@
             <!-- DSSM -->
             <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-1 items-center">
               <label class="form-check sm:col-span-4 print-col-4"><input type="checkbox" id="diag_dssm_chk" /><span>Direct Sputum Smear Microscopy (DSSM) result:</span></label>
-              <select id="diag_dssm_dd" class="form-select sm:col-span-3 print-col-3" data-auto-check="diag_dssm_chk">
-                <option value="">-- DSSM Result --</option>
-                <option value="Positive (3+)">Positive (3+)</option>
-                <option value="Positive (2+)">Positive (2+)</option>
-                <option value="Positive (1+)">Positive (1+)</option>
-                <option value="Scanty">Scanty</option>
-                <option value="Negative">Negative</option>
-                <option value="Pending">Pending</option>
-              </select>
-              <input type="text" id="diag_dssm_txt" class="form-input sm:col-span-3 print-col-3" placeholder="Specimen / remarks" data-auto-check="diag_dssm_chk" />
+              <div class="diag-result-group sm:col-span-6 print-col-6 grid grid-cols-2 gap-1" data-dd="diag_dssm_dd" data-txt="diag_dssm_txt">
+                <select id="diag_dssm_dd" class="form-select w-full" data-auto-check="diag_dssm_chk">
+                  <option value="">-- DSSM Result --</option>
+                  <option value="Positive (3+)">Positive (3+)</option>
+                  <option value="Positive (2+)">Positive (2+)</option>
+                  <option value="Positive (1+)">Positive (1+)</option>
+                  <option value="Scanty">Scanty</option>
+                  <option value="Negative">Negative</option>
+                  <option value="Pending">Pending</option>
+                </select>
+                <input type="text" id="diag_dssm_txt" class="form-input w-full" placeholder="Specimen / remarks" data-auto-check="diag_dssm_chk" />
+                <div class="print-diag-mirror"></div>
+              </div>
               <input type="date" id="diag_dssm_date" class="form-input sm:col-span-2 print-col-2" title="DSSM Date" data-auto-check="diag_dssm_chk" />
             </div>
 
@@ -723,13 +785,16 @@
             <!-- Tissue / Fluid AFB -->
             <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-1 items-center">
               <label class="form-check sm:col-span-4 print-col-4"><input type="checkbox" id="diag_afb_chk" /><span>Tissue/ Fluid AFB result:</span></label>
-              <select id="diag_afb_dd" class="form-select sm:col-span-3 print-col-3" data-auto-check="diag_afb_chk">
-                <option value="">-- AFB Result --</option>
-                <option value="Positive">Positive</option>
-                <option value="Negative">Negative</option>
-                <option value="Pending">Pending</option>
-              </select>
-              <input type="text" id="diag_afb_txt" class="form-input sm:col-span-3 print-col-3" placeholder="Specimen / details" data-auto-check="diag_afb_chk" />
+              <div class="diag-result-group sm:col-span-6 print-col-6 grid grid-cols-2 gap-1" data-dd="diag_afb_dd" data-txt="diag_afb_txt">
+                <select id="diag_afb_dd" class="form-select w-full" data-auto-check="diag_afb_chk">
+                  <option value="">-- AFB Result --</option>
+                  <option value="Positive">Positive</option>
+                  <option value="Negative">Negative</option>
+                  <option value="Pending">Pending</option>
+                </select>
+                <input type="text" id="diag_afb_txt" class="form-input w-full" placeholder="Specimen / details" data-auto-check="diag_afb_chk" />
+                <div class="print-diag-mirror"></div>
+              </div>
               <input type="date" id="diag_afb_date" class="form-input sm:col-span-2 print-col-2" title="AFB Date" data-auto-check="diag_afb_chk" />
             </div>
 
@@ -743,18 +808,21 @@
             <!-- Chest X-ray -->
             <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-1 items-center">
               <label class="form-check sm:col-span-4 print-col-4"><input type="checkbox" id="diag_cxr_chk" /><span>Chest X-ray result:</span></label>
-              <select id="diag_cxr_dd" class="form-select sm:col-span-3 print-col-3" data-auto-check="diag_cxr_chk">
-                <option value="">-- CXR Finding --</option>
-                <option value="Suggestive of PTB">Suggestive of PTB</option>
-                <option value="Suggestive of Active PTB">Suggestive of Active PTB</option>
-                <option value="Suggestive of Healed/Inactive PTB">Suggestive of Healed/Inactive PTB</option>
-                <option value="Pleural Effusion">Pleural Effusion</option>
-                <option value="Consolidation / Infiltrate">Consolidation / Infiltrate</option>
-                <option value="Normal">Normal</option>
-                <option value="Other Findings">Other Findings</option>
-                <option value="Pending">Pending</option>
-              </select>
-              <input type="text" id="diag_cxr_txt" class="form-input sm:col-span-3 print-col-3" placeholder="Impression / remarks" data-auto-check="diag_cxr_chk" />
+              <div class="diag-result-group sm:col-span-6 print-col-6 grid grid-cols-2 gap-1" data-dd="diag_cxr_dd" data-txt="diag_cxr_txt">
+                <select id="diag_cxr_dd" class="form-select w-full" data-auto-check="diag_cxr_chk">
+                  <option value="">-- CXR Finding --</option>
+                  <option value="Suggestive of PTB">Suggestive of PTB</option>
+                  <option value="Suggestive of Active PTB">Suggestive of Active PTB</option>
+                  <option value="Suggestive of Healed/Inactive PTB">Suggestive of Healed/Inactive PTB</option>
+                  <option value="Pleural Effusion">Pleural Effusion</option>
+                  <option value="Consolidation / Infiltrate">Consolidation / Infiltrate</option>
+                  <option value="Normal">Normal</option>
+                  <option value="Other Findings">Other Findings</option>
+                  <option value="Pending">Pending</option>
+                </select>
+                <input type="text" id="diag_cxr_txt" class="form-input w-full" placeholder="Impression / remarks" data-auto-check="diag_cxr_chk" />
+                <div class="print-diag-mirror"></div>
+              </div>
               <input type="date" id="diag_cxr_date" class="form-input sm:col-span-2 print-col-2" title="CXR Date" data-auto-check="diag_cxr_chk" />
             </div>
 
@@ -926,27 +994,29 @@
         </div>
 
         <!-- 9. TBDC RECOMMENDATIONS -->
-        <div id="sec9Box" class="p-1.5 print-p pgh-bb space-y-1">
+        <div id="sec9Box" class="p-1.5 print-p pgh-bb space-y-0.5">
           <div class="pgh-sec-title">
             9. TBDC recommendations <span class="font-normal italic">(please print, use additional pages if necessary)</span>
           </div>
-          <div id="tbdc_cat_group" class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-            <label class="form-check font-semibold"><input type="checkbox" id="tbdc_rx_yes" /><span>Anti-TB treatment</span></label>
-            <div class="inline-flex flex-wrap items-center gap-1.5">
+          <div id="tbdc_cat_group" class="flex flex-wrap items-center gap-x-4 gap-y-0.5">
+            <label class="form-check font-semibold min-w-[130px]"><input type="checkbox" id="tbdc_rx_yes" /><span>Anti-TB treatment</span></label>
+            <div class="inline-flex flex-wrap items-center gap-2">
               <span class="font-semibold">Category:</span>
               <label class="form-check"><input type="checkbox" name="tbdc_cat" value="I" data-auto-check="tbdc_rx_yes" /><span>I</span></label>
               <label class="form-check"><input type="checkbox" name="tbdc_cat" value="II" data-auto-check="tbdc_rx_yes" /><span>II</span></label>
               <label class="form-check"><input type="checkbox" name="tbdc_cat" value="III" data-auto-check="tbdc_rx_yes" /><span>III</span></label>
             </div>
-            <div class="inline-flex flex-wrap items-center gap-2">
+          </div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-0.5">
+            <label class="form-check font-semibold min-w-[130px]"><input type="checkbox" id="tbdc_rx_no" /><span>No anti-TB treatment</span></label>
+            <div class="inline-flex flex-wrap items-center gap-3">
               <label class="form-check"><input type="checkbox" name="tbdc_action" value="Start" /><span>Start</span></label>
               <label class="form-check"><input type="checkbox" name="tbdc_action" value="Re-start" /><span>Re-start</span></label>
               <label class="form-check"><input type="checkbox" name="tbdc_action" value="Continue" /><span>Continue</span></label>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-            <label class="form-check font-semibold"><input type="checkbox" id="tbdc_rx_no" /><span>No anti-TB treatment</span></label>
-            <label class="form-check"><input type="checkbox" name="tbdc_action" value="Stop anti-TB treatment" /><span>Stop anti-TB treatment</span></label>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-0.5">
+            <label class="form-check font-semibold min-w-[130px]"><input type="checkbox" name="tbdc_action" value="Stop anti-TB treatment" /><span>Stop anti-TB treatment</span></label>
             <div class="flex items-center gap-1 flex-1 min-w-[180px]">
               <span class="font-semibold">Others:</span>
               <input type="text" id="tbdc_rec_others" class="form-input flex-1" placeholder="Specify other TBDC recommendations..." />
@@ -958,13 +1028,13 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 print-grid-3 pgh-bb">
           <div class="p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
             <div class="font-bold text-[9.5px]">10. TBDC Chairman</div>
-            <input type="text" id="tbdcChairman" class="form-input w-full mt-1" placeholder="Print name" />
-            <div class="text-[8.5px] text-gray-600">(print name and sign)</div>
+            <input type="text" id="tbdcChairman" class="form-input w-full mt-1 text-center" placeholder="Print name" />
+            <div class="text-[8px] text-gray-700 text-center">(print name and sign)</div>
           </div>
           <div class="p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
             <div class="font-bold text-[9.5px]">11. TBDC Secretariat</div>
-            <input type="text" id="tbdcSecretariat" class="form-input w-full mt-1" placeholder="Print name" />
-            <div class="text-[8.5px] text-gray-600">(print name and sign)</div>
+            <input type="text" id="tbdcSecretariat" class="form-input w-full mt-1 text-center" placeholder="Print name" />
+            <div class="text-[8px] text-gray-700 text-center">(print name and sign)</div>
           </div>
           <div class="p-1.5 print-p">
             <label for="tbdcMeetingDate" class="font-bold text-[9.5px] block">12. Date of TBDC meeting:</label>
@@ -1049,10 +1119,13 @@
         </div>
 
         <div class="p-1.5 print-p">
-          <label class="form-check font-bold">
-            <input type="checkbox" id="dischargeReferral" />
-            <span>20. Prior to discharge patient needs referral form to peripheral TB DOTS facility</span>
-          </label>
+          <div class="flex items-center gap-1.5 font-bold">
+            <span>20.</span>
+            <label class="form-check">
+              <input type="checkbox" id="dischargeReferral" />
+              <span>Prior to discharge patient needs referral form to peripheral TB DOTS facility</span>
+            </label>
+          </div>
         </div>
       </div>
 
@@ -1688,8 +1761,52 @@
       $('btnCloseBanner').addEventListener('click', () => $('validationBanner').classList.add('hidden'));
 
       /* -----------------------------------------------------------------------
-         STRICT 1-PAGE FULL-HEIGHT PRINT ENGINE (No Bottom Dead Space, Max 1 Page)
+         STRICT 1-PAGE FULL-HEIGHT PRINT ENGINE (Exact Q-344050 Fidelity, Max 1 Page)
          ----------------------------------------------------------------------- */
+      function formatDateForPrint(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+        return m ? `${m[2]}/${m[3]}/${m[1]}` : '';
+      }
+
+      function syncPrintMirrors() {
+        // 1. Sync wrapping textarea mirrors
+        $$('.print-textarea-mirror', form).forEach(mirror => {
+          const src = $(mirror.dataset.mirrorFor);
+          mirror.textContent = src ? src.value : '';
+        });
+
+        // 2. Sync combined Section 2 diagnostic lines into single seamless underlines
+        $$('.diag-result-group', form).forEach(group => {
+          const dd = $(group.dataset.dd);
+          const txt = $(group.dataset.txt);
+          const mirror = group.querySelector('.print-diag-mirror');
+          if (mirror) {
+            mirror.textContent = [dd ? dd.value : '', txt ? txt.value.trim() : ''].filter(Boolean).join(' - ');
+          }
+        });
+
+        // 3. Sync Relation to Patient into a single clean line
+        const relMirror = form.querySelector('.print-rel-mirror');
+        if (relMirror) {
+          const relVal = $('relationDropdown').value;
+          relMirror.textContent = relVal === 'Others' ? ($('relationOther').value.trim() || 'Others') : relVal;
+        }
+
+        // 4. Sync all date inputs to clean MM/DD/YYYY print mirrors (no browser icons/chrome)
+        $$('input[type="date"]', form).forEach(input => {
+          let mirror = input.nextElementSibling;
+          if (!mirror || !mirror.classList.contains('print-date-mirror')) {
+            mirror = document.createElement('span');
+            const layoutCls = Array.from(input.classList).filter(c =>
+              /^(flex-1|w-full|mt-1|sm:col-span-\d+|print-col-\d+)$/.test(c)
+            );
+            mirror.className = ['print-date-mirror', ...layoutCls].join(' ');
+            input.insertAdjacentElement('afterend', mirror);
+          }
+          mirror.textContent = formatDateForPrint(input.value);
+        });
+      }
+
       function cleanupAfterPrint() {
         form.classList.remove('print-scaled', 'print-fill');
         form.style.removeProperty('--print-scale');
@@ -1701,20 +1818,15 @@
       function prepareForPrint() {
         cleanupAfterPrint();
         syncUI();
-
-        // Sync every textarea into its wrapping print mirror so all text displays without scrollbars
-        $$('.print-textarea-mirror', form).forEach(mirror => {
-          const src = $(mirror.dataset.mirrorFor);
-          mirror.textContent = src ? src.value : '';
-        });
+        syncPrintMirrors();
 
         // Measure natural unconstrained height at exact Letter printable width (8.06in)
         document.body.classList.add('print-measure');
         const naturalHeight = form.getBoundingClientRect().height;
         document.body.classList.remove('print-measure');
 
-        // Target 10.50in (1008px at 96dpi) inside 10.56in Letter printable height (0.22in margins)
-        const TARGET_FULL_PAGE_PX = 1008;
+        // Target 10.42in (1000px at 96dpi) inside 10.56in Letter printable height (safe across browsers)
+        const TARGET_FULL_PAGE_PX = 1000;
 
         if (naturalHeight > TARGET_FULL_PAGE_PX) {
           // Content exceeds 1 page: scale proportionally so it fills 100% height on 1 page
@@ -1722,7 +1834,7 @@
           form.style.setProperty('--print-scale', scale.toFixed(4));
           form.classList.add('print-scaled');
         } else {
-          // Content is shorter than 1 page: expand flex areas cleanly to fill 10.50in top-to-bottom
+          // Content fits naturally: expand flex areas cleanly to fill 10.42in top-to-bottom
           form.classList.add('print-fill');
         }
       }
