@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PGH Intra-Hospital TB Referral Form (Q-344050)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       BASE & WORKSPACE STYLES (Screen)
+       ========================================================================= */
+    :root {
+      --pgh-maroon: #7b1113;
+      --pgh-maroon-dark: #5c0c0e;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #e9edf2;
+      color: #111827;
+      margin: 0;
+    }
+
+    /* Official Letter-Size Hospital Paper Sheet */
+    .form-sheet {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #000000;
+      width: 100%;
+      max-width: 8.5in;
+      margin: 0 auto;
+      padding: 0.28in 0.34in;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      border-radius: 4px;
+      font-size: 10.2px;
+      line-height: 1.24;
+    }
+
+    @media (max-width: 640px) {
+      .form-sheet { padding: 12px 10px; border-radius: 0; font-size: 11px; }
+    }
+
+    /* Official PGH Form Table & Border Primitives */
+    .pgh-frame { border: 1.5px solid #000; }
+    .pgh-box { border: 1.1px solid #000; }
+    .pgh-bb { border-bottom: 1px solid #000; }
+    .pgh-sec-title { font-weight: 700; font-size: 10px; letter-spacing: 0.01em; }
+
+    /* Fillable Inputs */
+    .form-input, .form-select, .form-textarea {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000;
+      background-color: #f8fafc;
+      transition: background-color 0.15s, border-color 0.15s;
+      min-width: 0;
+    }
+    .form-input {
+      border: none;
+      border-bottom: 1px solid #374151;
+      padding: 1px 3px;
+      font-size: 10.2px;
+      border-radius: 2px 2px 0 0;
+    }
+    .form-textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      padding: 2px 4px;
+      font-size: 9.8px;
+      border-radius: 2px;
+      resize: vertical;
+      line-height: 1.22;
+    }
+    .form-select {
+      border: 1px solid #94a3b8;
+      padding: 0.5px 3px;
+      font-size: 9.8px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      background-color: #eff6ff;
+      border-color: var(--pgh-maroon);
+    }
+
+    /* Hospital Checkboxes */
+    .form-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      user-select: none;
+      vertical-align: middle;
+    }
+    .form-check input[type="checkbox"] {
+      width: 11.5px;
+      height: 11.5px;
+      accent-color: var(--pgh-maroon);
+      cursor: pointer;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    /* State Highlights (Screen Only) */
+    .field-invalid {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.35) !important;
+    }
+    .group-invalid {
+      outline: 1.5px solid #dc2626;
+      background-color: #fef2f2 !important;
+    }
+    .auto-inferred {
+      background-color: #ecfdf5 !important;
+      border-bottom-color: #059669 !important;
+    }
+    .cond-required {
+      border-bottom-color: #b45309 !important;
+      background-color: #fffbeb !important;
+    }
+    .section-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .reply-slip-divider {
+      border-top: 1.5px dashed #000;
+      margin: 7px 0;
+    }
+
+    .remove-lab-btn {
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      font-size: 11px;
+      color: #991b1b;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .remove-lab-btn:hover { background: #fecaca; }
+
+    /* =========================================================================
+       PRINT / EXPORT TO PDF STYLES (Fits Cleanly on 1 Letter Portrait Page)
+       ========================================================================= */
+    @page {
+      size: letter portrait;
+      margin: 0.24in;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print { display: none !important; }
+      .print-wrapper { padding: 0 !important; margin: 0 !important; }
+
+      .form-sheet {
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        font-size: 9px !important;
+        line-height: 1.15 !important;
+      }
+
+      .form-input, .form-select, .form-textarea {
+        background: transparent !important;
+        box-shadow: none !important;
+        font-size: 9px !important;
+        padding: 0 2px !important;
+        color: #000 !important;
+      }
+      .form-input { border-bottom: 0.8px solid #000 !important; border-radius: 0 !important; }
+      .form-select {
+        border: none !important;
+        border-bottom: 0.8px solid #000 !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        border-radius: 0 !important;
+      }
+      .form-textarea {
+        border: none !important;
+        resize: none !important;
+        overflow: hidden !important;
+        padding: 0 !important;
+      }
+
+      .form-input::placeholder, .form-textarea::placeholder { color: transparent !important; }
+      input[type="date"].empty-date { color: transparent !important; }
+      input[type="date"].empty-date::-webkit-datetime-edit { color: transparent !important; }
+      input[type="date"]::-webkit-calendar-picker-indicator { display: none !important; }
+      select.empty-select { color: transparent !important; }
+
+      .field-invalid, .group-invalid, .auto-inferred, .cond-required {
+        border-color: #000 !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        outline: none !important;
+      }
+      .section-disabled { opacity: 1 !important; }
+
+      /* Preserve multi-column form grids on print */
+      .print-grid-12 { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
+      .print-grid-4 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+      .print-grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .print-grid-2 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .print-col-2 { grid-column: span 2 / span 2 !important; }
+      .print-col-3 { grid-column: span 3 / span 3 !important; }
+      .print-col-4 { grid-column: span 4 / span 4 !important; }
+      .print-col-5 { grid-column: span 5 / span 5 !important; }
+      .print-col-6 { grid-column: span 6 / span 6 !important; }
+      .print-col-7 { grid-column: span 7 / span 7 !important; }
+      .print-col-8 { grid-column: span 8 / span 8 !important; }
+      .print-br { border-right: 1px solid #000 !important; }
+      .print-bb-0 { border-bottom: 0 !important; }
+      .print-p { padding: 3px 5px !important; }
+      .reply-slip-divider { margin: 5px 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================================
+       COMPACT WORKSPACE TOOLBAR (Hidden on Print)
+       ========================================================================= -->
+  <header class="no-print sticky top-0 z-30 bg-[#7b1113] text-white shadow-md">
+    <div class="max-w-[8.5in] mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="font-bold text-sm tracking-tight">PGH TB Referral Form</span>
+        <span class="hidden sm:inline text-xs text-white/75">Form No. Q-344050</span>
+        <span id="statusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-black/25">
+          <span id="statusDot" class="w-2 h-2 rounded-full bg-amber-300"></span>
+          <span id="statusText">Not Validated</span>
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" id="btnValidate" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white/15 hover:bg-white/25 transition cursor-pointer">
+          Validate
+        </button>
+        <button type="button" id="btnClear" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white/15 hover:bg-white/25 transition cursor-pointer">
+          Clear
+        </button>
+        <button type="button" id="btnPrint" class="px-3 py-1.5 rounded-md text-xs font-bold bg-white text-[#7b1113] hover:bg-slate-100 shadow-sm transition cursor-pointer">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       CLICKABLE VALIDATION SUMMARY BANNER (Hidden when valid / on print)
+       ========================================================================= -->
+  <div id="validationBanner" class="no-print hidden max-w-[8.5in] w-full mx-auto mt-2.5 px-3 sm:px-0">
+    <div class="bg-red-50 border border-red-300 text-red-900 rounded-lg p-3 shadow-sm">
+      <div class="flex items-center justify-between mb-1">
+        <span id="validationBannerTitle" class="font-bold text-xs">Please fix the following issues:</span>
+        <button type="button" id="btnCloseBanner" class="text-red-700 hover:text-red-900 font-bold text-sm leading-none cursor-pointer">&times;</button>
+      </div>
+      <ul id="validationErrorList" class="list-disc pl-5 text-xs space-y-0.5"></ul>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PRINTABLE OFFICIAL PGH FORM SHEET (Q-344050)
+       ========================================================================= -->
+  <main class="print-wrapper flex-1 py-3 px-2 sm:px-4">
+    <form id="tbReferralForm" novalidate class="form-sheet">
+
+      <!-- HEADER -->
+      <div class="relative mb-1.5">
+        <div class="text-[8.5px] leading-tight text-left sm:absolute sm:top-0 sm:left-0 mb-1 sm:mb-0">
+          <div class="font-bold">PGH Form No. Q-344050</div>
+          <div>Rev. 01, Eff. 17 February 2017</div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 sm:pt-1">
+          <div class="w-[64px] h-[50px] shrink-0 flex items-center justify-center">
+            <img
+              id="pghLogoImg"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/UP_PGH_logo.svg"
+              alt="UP PGH Official Logo"
+              class="w-full h-full object-contain"
+              onerror="handleLogoError(this)"
+            />
+            <div id="pghLogoFallback" style="display:none;" class="w-full h-full items-center justify-center" aria-label="UP PGH Logo">
+              <svg viewBox="0 0 140 108" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="136" height="104" rx="10" fill="#fff" stroke="#7b1113" stroke-width="3"/>
+                <circle cx="70" cy="46" r="32" fill="#7b1113" stroke="#014421" stroke-width="2.5"/>
+                <circle cx="70" cy="46" r="24" fill="#fff"/>
+                <rect x="65" y="29" width="10" height="34" fill="#014421"/>
+                <rect x="53" y="41" width="34" height="10" fill="#014421"/>
+                <text x="70" y="96" text-anchor="middle" fill="#7b1113" font-size="14" font-weight="bold" font-family="Arial">UP - PGH</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="text-center leading-tight">
+            <div class="font-bold text-[13.5px] sm:text-[14.5px] tracking-wide">PHILIPPINE GENERAL HOSPITAL</div>
+            <div class="italic text-[9.5px] font-semibold">The National University Hospital</div>
+            <div class="text-[9.5px]">University of the Philippines Manila</div>
+            <div class="text-[9px]">Taft Avenue, Manila</div>
+            <div class="text-[8.5px] font-semibold">"PHIC-Accredited Health Care Provider" &nbsp;&bull;&nbsp; ISO 9001 Certified</div>
+          </div>
+        </div>
+
+        <div class="mt-1.5 text-center font-bold text-[11.5px] tracking-wider uppercase border-y-2 border-black py-0.5">
+          INTRA-HOSPITAL TB REFERRAL FORM
+        </div>
+      </div>
+
+      <!-- REFERRING UNIT, DATE OF REFERRAL & 7-DIGIT CASE NO. -->
+      <div class="pgh-box mb-1">
+        <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12">
+          <div id="referringUnitGroup" class="sm:col-span-8 print-col-8 p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+              <span class="font-bold">Referring unit:<span class="text-red-600 no-print">*</span></span>
+              <label class="form-check"><input type="checkbox" name="ref_unit" value="OPD Clinic" id="ref_opd" /><span>OPD Clinic</span></label>
+              <label class="form-check">
+                <input type="checkbox" name="ref_unit" value="Ward" id="ref_ward" /><span>Ward:</span>
+                <input type="text" id="ref_ward_text" class="form-input w-16" placeholder="Ward" data-auto-check="ref_ward" />
+              </label>
+              <label class="form-check"><input type="checkbox" name="ref_unit" value="Consultant's Clinic" id="ref_consultant" /><span>Consultant's Clinic</span></label>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 sm:pl-[74px]">
+              <label class="form-check">
+                <input type="checkbox" name="ref_unit" value="Bed" id="ref_bed" /><span>Bed:</span>
+                <input type="text" id="ref_bed_text" class="form-input w-14" placeholder="Bed #" data-auto-check="ref_bed" />
+              </label>
+              <label class="form-check"><input type="checkbox" name="ref_unit" value="Pay Bed" id="ref_paybed" /><span>Pay Bed</span></label>
+              <label class="form-check flex-1 min-w-[125px]">
+                <input type="checkbox" name="ref_unit" value="Others" id="ref_others" /><span>Others:</span>
+                <input type="text" id="ref_others_text" class="form-input flex-1" placeholder="Specify unit" data-auto-check="ref_others" />
+              </label>
+            </div>
+          </div>
+
+          <div class="sm:col-span-4 print-col-4 p-1.5 print-p flex flex-col justify-center gap-1">
+            <div class="flex items-center gap-1">
+              <label for="dateOfReferral" class="font-bold whitespace-nowrap">Date of referral:<span class="text-red-600 no-print">*</span></label>
+              <input type="date" id="dateOfReferral" class="form-input flex-1" required />
+            </div>
+            <div class="flex items-center gap-1">
+              <label for="caseNumber" class="font-bold whitespace-nowrap">Case No.:<span class="text-red-600 no-print">*</span></label>
+              <input type="text" id="caseNumber" maxlength="7" inputmode="numeric" class="form-input flex-1 font-mono font-bold tracking-wider" placeholder="7-digit Case No." required />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN BORDERED BODY (SECTIONS 1 - 14) -->
+      <div class="pgh-frame">
+
+        <!-- 1. PATIENT DATA -->
+        <div class="p-1.5 print-p pgh-bb space-y-1">
+          <div class="pgh-sec-title">1. Patient Data</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-x-2 gap-y-1 items-start">
+            <div class="sm:col-span-7 print-col-7 flex items-start gap-1">
+              <span class="font-bold whitespace-nowrap pt-0.5">Name:<span class="text-red-600 no-print">*</span></span>
+              <div class="grid grid-cols-3 gap-1 flex-1">
+                <div>
+                  <input type="text" id="lastName" class="form-input w-full" placeholder="Last Name" required />
+                  <div class="text-[8px] text-gray-600 text-center leading-none mt-0.5">Last Name</div>
+                </div>
+                <div>
+                  <input type="text" id="firstName" class="form-input w-full" placeholder="First Name" required />
+                  <div class="text-[8px] text-gray-600 text-center leading-none mt-0.5">First Name</div>
+                </div>
+                <div>
+                  <input type="text" id="middleName" class="form-input w-full" placeholder="Middle Name" />
+                  <div class="text-[8px] text-gray-600 text-center leading-none mt-0.5">Middle Name</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sm:col-span-5 print-col-5 space-y-0.5">
+              <div class="flex items-center gap-1.5">
+                <label for="birthdate" class="font-bold whitespace-nowrap">Birthdate:<span class="text-red-600 no-print">*</span></label>
+                <input type="date" id="birthdate" class="form-input flex-1" required />
+                <label for="computedAge" class="font-bold whitespace-nowrap">Age:</label>
+                <input type="text" id="computedAge" class="form-input w-14 text-center font-bold bg-gray-100" readonly placeholder="Auto" />
+              </div>
+              <div id="sexGroup" class="flex items-center gap-2 pt-0.5">
+                <span class="font-bold">Sex:<span class="text-red-600 no-print">*</span></span>
+                <label class="form-check"><input type="checkbox" id="sexMale" name="sexCheck" value="Male" /><span>Male</span></label>
+                <label class="form-check"><input type="checkbox" id="sexFemale" name="sexCheck" value="Female" /><span>Female</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-x-2 gap-y-1">
+            <div class="sm:col-span-8 print-col-8 flex items-center gap-1">
+              <label for="patientAddress" class="font-bold whitespace-nowrap">Address:</label>
+              <input type="text" id="patientAddress" class="form-input flex-1" placeholder="House No., Street, Barangay, City/Province" />
+            </div>
+            <div class="sm:col-span-4 print-col-4 flex items-center gap-1">
+              <label for="patientContact" class="font-bold whitespace-nowrap">Contact No.:</label>
+              <input type="tel" id="patientContact" class="form-input flex-1" placeholder="09XX-XXX-XXXX" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-x-2 gap-y-1">
+            <div class="sm:col-span-7 print-col-7 flex items-center gap-1">
+              <label for="contactPerson" class="font-bold whitespace-nowrap">Contact person:</label>
+              <input type="text" id="contactPerson" class="form-input flex-1" placeholder="Full Name of relative/watcher" />
+            </div>
+            <div class="sm:col-span-5 print-col-5 flex items-center gap-1">
+              <label for="relationDropdown" class="font-bold whitespace-nowrap">Relation to patient:</label>
+              <select id="relationDropdown" class="form-select flex-1">
+                <option value="">-- Select --</option>
+                <option value="Spouse">Spouse</option>
+                <option value="Parent">Parent</option>
+                <option value="Child">Child</option>
+                <option value="Sibling">Sibling</option>
+                <option value="Guardian">Guardian</option>
+                <option value="Relative">Relative</option>
+                <option value="Friend">Friend</option>
+                <option value="Others">Others</option>
+              </select>
+              <input type="text" id="relationOther" class="form-input w-20 hidden" placeholder="Specify" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-x-2 gap-y-1">
+            <div class="sm:col-span-8 print-col-8 flex items-center gap-1">
+              <label for="contactAddress" class="font-bold whitespace-nowrap">Address:</label>
+              <input type="text" id="contactAddress" class="form-input flex-1" placeholder="Auto-fills from patient address for household relatives" />
+            </div>
+            <div class="sm:col-span-4 print-col-4 flex items-center gap-1">
+              <label for="contactPhone" class="font-bold whitespace-nowrap">Contact No.:</label>
+              <input type="tel" id="contactPhone" class="form-input flex-1" placeholder="09XX-XXX-XXXX" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. DIAGNOSTIC EXAMINATION RESULTS -->
+        <div class="p-1.5 print-p pgh-bb">
+          <div class="flex items-center justify-between mb-1">
+            <div class="pgh-sec-title">
+              2. Diagnostic Examination Results: <span class="font-normal italic">(Check those applicable and provide photocopy)</span>
+            </div>
+            <div class="hidden sm:block text-[9px] font-bold pr-6">Date</div>
+          </div>
+
+          <div class="space-y-0.5">
+            <!-- DSSM -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-1 items-center">
+              <label class="form-check sm:col-span-4 print-col-4"><input type="checkbox" id="diag_dssm_chk" /><span>Direct Sputum Smear Microscopy (DSSM) result:</span></label>
+              <select id="diag_dssm_dd" class="form-select sm:col-span-3 print-col-3" data-auto-check="diag_dssm_chk">
+                <option value="">-- DSSM Result --</option>
+                <option value="Positive (3+)">Positive (3+)</option>
+                <option value="Positive (2+)">Positive (2+)</option>
+                <option value="Positive (1+)">Positive (1+)</option>
+                <option value="Scanty">Scanty</option>
+                <option value="Negative">Negative</option>
+                <option value="Pending">Pending</option>
+              </select>
+              <input type="text" id="diag_dssm_txt" class="form-input sm:col-span-3 print-col-3" placeholder="Specimen / remarks" data-auto-check="diag_dssm_chk" />
+              <input type="date" id="diag_dssm_date" class="form-input sm:col-span-2 print-col-2" title="DSSM Date" data-auto-check="diag_dssm_chk" />
+            </div>
+
+            <!-- Sputum GenXpert -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-1 items-center">
+              <label class="form-check sm:col-span-4 print-col-4"><input type="checkbox" id="diag_xpert_chk" /><span>Sputum GenXpert result:</span></label>
+              <select id="diag_xpert_dd" class="form-select sm:col-span-6 print-col-6" data-auto-check="diag_xpert_chk">
+                <option value="">-- GeneXpert Result --</option>
+                <option value="MTB Not Detected">MTB Not Detected</option>
+                <option value="MTB Detected - Rif Resistance Not Detected">MTB Detected - Rif Resistance Not Detected</option>
+                <option value="MTB Detected - Rif Resistance Detected">MTB Detected - Rif Resistance Detected</option>
+                <option value="MTB Detected - Rif Indeterminate">MTB Detected - Rif Indeterminate</option>
+                <option value="MTB Detected - Trace">MTB Detected - Trace</option>
+                <option value="Invalid / Error / No Result">Invalid / Error / No Result</option>
+                <option value="Pending">Pending</option>
+              </select>
+              <input type="date" id="diag_xpert_date" class="form-input sm:col-span-2 print-col-2" title="GeneXpert Date" data-auto-check="diag_xpert_chk" />
+            </div>
+
+            <!-- Tissue / Fluid AFB -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-1 items-center">
+              <label class="form-check sm:col-span-4 print-col-4"><input type="checkbox" id="diag_afb_chk" /><span>Tissue/ Fluid AFB result:</span></label>
+              <select id="diag_afb_dd" class="form-select sm:col-span-3 print-col-3" data-auto-check="diag_afb_chk">
+                <option value="">-- AFB Result --</option>
+                <option value="Positive">Positive</option>
+                <option value="Negative">Negative</option>
+                <option value="Pending">Pending</option>
+              </select>
+              <input type="text" id="diag_afb_txt" class="form-input sm:col-span-3 print-col-3" placeholder="Specimen / details" data-auto-check="diag_afb_chk" />
+              <input type="date" id="diag_afb_date" class="form-input sm:col-span-2 print-col-2" title="AFB Date" data-auto-check="diag_afb_chk" />
+            </div>
+
+            <!-- Histopath / Cytology -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-1 items-center">
+              <label class="form-check sm:col-span-4 print-col-4"><input type="checkbox" id="diag_histo_chk" /><span>Tissue/Fluid Histopath/Cytology report:</span></label>
+              <input type="text" id="diag_histo_txt" class="form-input sm:col-span-6 print-col-6" placeholder="Histopath / Cytology report &amp; specimen" data-auto-check="diag_histo_chk" />
+              <input type="date" id="diag_histo_date" class="form-input sm:col-span-2 print-col-2" title="Histopath Date" data-auto-check="diag_histo_chk" />
+            </div>
+
+            <!-- Chest X-ray -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-1 items-center">
+              <label class="form-check sm:col-span-4 print-col-4"><input type="checkbox" id="diag_cxr_chk" /><span>Chest X-ray result:</span></label>
+              <select id="diag_cxr_dd" class="form-select sm:col-span-3 print-col-3" data-auto-check="diag_cxr_chk">
+                <option value="">-- CXR Finding --</option>
+                <option value="Suggestive of PTB">Suggestive of PTB</option>
+                <option value="Suggestive of Active PTB">Suggestive of Active PTB</option>
+                <option value="Suggestive of Healed/Inactive PTB">Suggestive of Healed/Inactive PTB</option>
+                <option value="Pleural Effusion">Pleural Effusion</option>
+                <option value="Consolidation / Infiltrate">Consolidation / Infiltrate</option>
+                <option value="Normal">Normal</option>
+                <option value="Other Findings">Other Findings</option>
+                <option value="Pending">Pending</option>
+              </select>
+              <input type="text" id="diag_cxr_txt" class="form-input sm:col-span-3 print-col-3" placeholder="Impression / remarks" data-auto-check="diag_cxr_chk" />
+              <input type="date" id="diag_cxr_date" class="form-input sm:col-span-2 print-col-2" title="CXR Date" data-auto-check="diag_cxr_chk" />
+            </div>
+
+            <!-- Dynamic Other Labs -->
+            <div id="otherLabsContainer" class="space-y-0.5"></div>
+            <div class="no-print pt-0.5">
+              <button type="button" id="btnAddOtherLab" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 text-[#7b1113] border border-slate-300 transition cursor-pointer">
+                + Add Another Lab
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. HISTORY OF PRESENT ILLNESS & PE FINDINGS -->
+        <div class="pgh-bb">
+          <div class="p-1.5 print-p pgh-bb pgh-sec-title">
+            3. History of present illness (signs/symptoms), other information and relevant physician findings
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12">
+            <div class="sm:col-span-5 print-col-5 p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
+              <div class="font-bold text-[9.5px] mb-1">Signs/symptoms and duration</div>
+              <div id="symptomsList" class="space-y-0.5"></div>
+            </div>
+
+            <div class="sm:col-span-7 print-col-7 flex flex-col">
+              <div class="p-1.5 print-p pgh-bb flex-1 flex flex-col">
+                <label for="otherHistory" class="font-bold text-[9.5px] mb-0.5">
+                  Other signs/symptoms, duration, any important history <span class="font-normal">(e.g. TB exposure, smoking history, co-existing disease, etc.)</span>
+                </label>
+                <textarea id="otherHistory" rows="3" class="form-textarea flex-1" placeholder="TB exposure, smoking history, comorbidities, other symptoms..."></textarea>
+              </div>
+              <div class="p-1.5 print-p flex-1 flex flex-col">
+                <label for="peFindings" class="font-bold text-[9.5px] mb-0.5">
+                  Important PE findings <span class="font-normal italic">(to be filled-out by a physician)</span>
+                </label>
+                <textarea id="peFindings" rows="3" class="form-textarea flex-1" placeholder="Vital signs, chest/lung exam, lymphadenopathy, pertinent PE findings..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 & 5. PRESENT TREATMENT & PAST ILLNESS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 print-grid-2 pgh-bb">
+          <div class="p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
+            <label for="presentTreatment" class="pgh-sec-title block mb-0.5">
+              4. List any treatment taken for the present illness. Give dates medicines were given.
+            </label>
+            <textarea id="presentTreatment" rows="2" class="form-textarea" placeholder="Medications taken, dosage, and dates given..."></textarea>
+          </div>
+          <div class="p-1.5 print-p">
+            <label for="pastIllness" class="pgh-sec-title block mb-0.5">
+              5. History of relevant past illness (PTB and/or other diseases)
+            </label>
+            <textarea id="pastIllness" rows="2" class="form-textarea" placeholder="Previous PTB, diabetes, hypertension, CKD, HIV, etc..."></textarea>
+          </div>
+        </div>
+
+        <!-- 6. HISTORY OF PAST ANTI-TB TREATMENT -->
+        <div class="pgh-bb">
+          <div id="pastTbHeader" class="p-1.5 print-p pgh-bb flex flex-wrap items-center gap-3">
+            <span class="pgh-sec-title">6. History of past anti-TB treatment:</span>
+            <label class="form-check"><input type="checkbox" id="pastTbYes" name="pastTbCheck" value="Yes" /><span>Yes</span></label>
+            <label class="form-check"><input type="checkbox" id="pastTbNo" name="pastTbCheck" value="No" /><span>No</span></label>
+          </div>
+
+          <div id="pastTbDetails" class="grid grid-cols-1 sm:grid-cols-12 print-grid-12">
+            <!-- 6a -->
+            <div class="sm:col-span-7 print-col-7 p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
+              <div class="font-bold text-[9.2px] mb-1">
+                6a. If Yes, check the anti-TB drugs taken. Indicate the dates, duration of drug intake and treatment outcomes.
+              </div>
+              <table class="w-full border-collapse text-[9.5px]">
+                <thead>
+                  <tr>
+                    <th class="border border-black px-1 py-0.5 text-left w-[58px]">Drug</th>
+                    <th class="border border-black px-1 py-0.5 text-left">Dates given</th>
+                    <th class="border border-black px-1 py-0.5 text-left">Duration of intake</th>
+                  </tr>
+                </thead>
+                <tbody id="pastDrugsBody"></tbody>
+              </table>
+            </div>
+
+            <!-- 6b -->
+            <div class="sm:col-span-5 print-col-5 p-1.5 print-p flex flex-col">
+              <div class="font-bold text-[9.2px] mb-1">6b. Outcome of past anti-TB treatment:</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 print-grid-2 gap-2 flex-1">
+                <div class="flex flex-col justify-between space-y-0.5">
+                  <label class="form-check"><input type="checkbox" name="pastOutcome" value="Cured" /><span>Cured</span></label>
+                  <label class="form-check"><input type="checkbox" name="pastOutcome" value="Completed" /><span>Completed</span></label>
+                  <label class="form-check"><input type="checkbox" name="pastOutcome" value="Not completed" /><span>Not completed</span></label>
+                  <label class="form-check"><input type="checkbox" name="pastOutcome" value="Failed" /><span>Failed</span></label>
+                  <label class="form-check"><input type="checkbox" name="pastOutcome" value="Not known" /><span>Not known</span></label>
+                </div>
+                <div class="flex flex-col">
+                  <label for="pastRemarks" class="font-bold text-[9px] mb-0.5">Remarks re: past treatment</label>
+                  <textarea id="pastRemarks" rows="4" class="form-textarea flex-1" placeholder="Facility, ADR, notes..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. DIAGNOSIS / IMPRESSION & PHYSICIAN -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 border-b-2 border-black">
+          <div class="sm:col-span-7 print-col-7 p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
+            <div class="pgh-sec-title mb-1">7. DIAGNOSIS/IMPRESSION:</div>
+            <div class="flex flex-wrap items-center gap-3 mb-1">
+              <label class="form-check font-semibold"><input type="checkbox" id="dx_ptb" /><span>PTB</span></label>
+              <label class="form-check font-semibold flex-1 min-w-[160px]">
+                <input type="checkbox" id="dx_eptb" /><span>EPTB, specify:</span>
+                <input type="text" id="dx_eptb_spec" class="form-input flex-1" placeholder="e.g. Pleural, CNS, Lymph node" data-auto-check="dx_eptb" />
+              </label>
+            </div>
+            <input type="text" id="dx_impression" class="form-input w-full" placeholder="Additional clinical diagnosis / impression..." />
+          </div>
+
+          <div class="sm:col-span-5 print-col-5 p-1.5 print-p flex flex-col justify-between gap-1">
+            <div>
+              <input type="text" id="doctorName" class="form-input w-full text-center font-semibold" placeholder="Doctor's Printed Name" />
+              <div class="text-center text-[8.8px] font-semibold mt-0.5">Doctor's Printed Name / Signature</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <label for="doctorPhone" class="font-bold whitespace-nowrap">Cellphone No.:</label>
+              <input type="tel" id="doctorPhone" class="form-input flex-1" placeholder="09XX-XXX-XXXX" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. TBDC DIAGNOSIS -->
+        <div class="pgh-bb">
+          <div class="p-1.5 print-p pgh-bb pgh-sec-title">
+            8. TBDC Diagnosis <span class="font-normal italic">(to be filled-up by the TBDC secretariat)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 print-grid-4">
+            <div id="tbdc_8a_box" class="p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0 flex items-start gap-1">
+              <span class="font-bold">8a.</span>
+              <div class="space-y-0.5">
+                <label class="form-check font-semibold"><input type="checkbox" id="tbdc_8a" /><span>Active TB</span></label>
+                <div class="flex flex-wrap gap-2 pl-3">
+                  <label class="form-check"><input type="checkbox" name="tbdc_8a_sub" value="New" data-auto-check="tbdc_8a" /><span>New</span></label>
+                  <label class="form-check"><input type="checkbox" name="tbdc_8a_sub" value="Re-treatment" data-auto-check="tbdc_8a" /><span>Re-treatment</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0 flex items-start gap-1">
+              <span class="font-bold">8b.</span>
+              <label class="form-check font-semibold"><input type="checkbox" id="tbdc_8b" /><span>Inactive TB</span></label>
+            </div>
+            <div class="p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0 flex items-start gap-1">
+              <span class="font-bold">8c.</span>
+              <label class="form-check font-semibold"><input type="checkbox" id="tbdc_8c" /><span>Other lung disease</span></label>
+            </div>
+            <div class="p-1.5 print-p flex flex-col gap-0.5">
+              <div class="flex items-center gap-1">
+                <span class="font-bold">8d.</span>
+                <label class="form-check font-semibold"><input type="checkbox" id="tbdc_8d" /><span>Others</span></label>
+              </div>
+              <input type="text" id="tbdc_8d_txt" class="form-input w-full" placeholder="Specify" data-auto-check="tbdc_8d" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. TBDC RECOMMENDATIONS -->
+        <div class="p-1.5 print-p pgh-bb space-y-1">
+          <div class="pgh-sec-title">
+            9. TBDC recommendations <span class="font-normal italic">(please print, use additional pages if necessary)</span>
+          </div>
+          <div id="tbdc_cat_group" class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+            <label class="form-check font-semibold"><input type="checkbox" id="tbdc_rx_yes" /><span>Anti-TB treatment</span></label>
+            <div class="inline-flex flex-wrap items-center gap-1.5">
+              <span class="font-semibold">Category:</span>
+              <label class="form-check"><input type="checkbox" name="tbdc_cat" value="I" data-auto-check="tbdc_rx_yes" /><span>I</span></label>
+              <label class="form-check"><input type="checkbox" name="tbdc_cat" value="II" data-auto-check="tbdc_rx_yes" /><span>II</span></label>
+              <label class="form-check"><input type="checkbox" name="tbdc_cat" value="III" data-auto-check="tbdc_rx_yes" /><span>III</span></label>
+            </div>
+            <div class="inline-flex flex-wrap items-center gap-2">
+              <label class="form-check"><input type="checkbox" name="tbdc_action" value="Start" /><span>Start</span></label>
+              <label class="form-check"><input type="checkbox" name="tbdc_action" value="Re-start" /><span>Re-start</span></label>
+              <label class="form-check"><input type="checkbox" name="tbdc_action" value="Continue" /><span>Continue</span></label>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+            <label class="form-check font-semibold"><input type="checkbox" id="tbdc_rx_no" /><span>No anti-TB treatment</span></label>
+            <label class="form-check"><input type="checkbox" name="tbdc_action" value="Stop anti-TB treatment" /><span>Stop anti-TB treatment</span></label>
+            <div class="flex items-center gap-1 flex-1 min-w-[180px]">
+              <span class="font-semibold">Others:</span>
+              <input type="text" id="tbdc_rec_others" class="form-input flex-1" placeholder="Specify other TBDC recommendations..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- 10 - 14. SIGNATURES & DATES -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 print-grid-3 pgh-bb">
+          <div class="p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
+            <div class="font-bold text-[9.5px]">10. TBDC Chairman</div>
+            <input type="text" id="tbdcChairman" class="form-input w-full mt-1" placeholder="Print name" />
+            <div class="text-[8.5px] text-gray-600">(print name and sign)</div>
+          </div>
+          <div class="p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
+            <div class="font-bold text-[9.5px]">11. TBDC Secretariat</div>
+            <input type="text" id="tbdcSecretariat" class="form-input w-full mt-1" placeholder="Print name" />
+            <div class="text-[8.5px] text-gray-600">(print name and sign)</div>
+          </div>
+          <div class="p-1.5 print-p">
+            <label for="tbdcMeetingDate" class="font-bold text-[9.5px] block">12. Date of TBDC meeting:</label>
+            <input type="date" id="tbdcMeetingDate" class="form-input w-full mt-1" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12">
+          <div class="sm:col-span-8 print-col-8 p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0 flex items-center gap-1.5">
+            <label for="receivedByUnit" class="font-bold whitespace-nowrap">13. Received by <span class="font-normal italic">(for referring unit)</span>:</label>
+            <input type="text" id="receivedByUnit" class="form-input flex-1" placeholder="Name &amp; signature" />
+          </div>
+          <div class="sm:col-span-4 print-col-4 p-1.5 print-p flex items-center gap-1.5">
+            <label for="dateReceivedUnit" class="font-bold whitespace-nowrap">14. Date received:</label>
+            <input type="date" id="dateReceivedUnit" class="form-input flex-1" />
+          </div>
+        </div>
+      </div>
+
+      <!-- TEAR-OFF DIVIDER -->
+      <div class="reply-slip-divider"></div>
+
+      <!-- 15 - 20. REPLY SLIP / INTROP APPROVAL -->
+      <div class="pgh-frame">
+        <div class="p-1.5 print-p pgh-bb pgh-sec-title text-center">15. REPLY SLIP/INTROP Approval</div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 print-grid-3 pgh-bb">
+          <div class="p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0 flex items-center gap-1">
+            <label for="replyDateReceived" class="font-bold whitespace-nowrap">16. Date Received:</label>
+            <input type="date" id="replyDateReceived" class="form-input flex-1" />
+          </div>
+          <div class="p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0 flex items-center gap-1">
+            <label for="replyDateEvaluated" class="font-bold whitespace-nowrap">17. Date Evaluated:</label>
+            <input type="date" id="replyDateEvaluated" class="form-input flex-1" />
+          </div>
+          <div class="p-1.5 print-p flex items-center gap-1">
+            <label for="referralNo" class="font-bold whitespace-nowrap">18. Referral No:</label>
+            <input type="text" id="referralNo" class="form-input flex-1" placeholder="INTROP Ref #" />
+          </div>
+        </div>
+
+        <div class="p-1.5 print-p pgh-bb space-y-1">
+          <div class="pgh-sec-title">19. RECOMMENDATION/S <span class="font-normal italic">(check one or two of the following):</span></div>
+
+          <div id="rec_pgh_group" class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 pl-1">
+            <label class="form-check"><input type="checkbox" id="rec_pgh" /><span>Start treatment at PGH, drugs c/o TB DOTS Clinic:</span></label>
+            <label class="form-check"><input type="checkbox" name="rec_pgh_cat" value="Cat. I" data-auto-check="rec_pgh" /><span>Cat. I</span></label>
+            <label class="form-check"><input type="checkbox" name="rec_pgh_cat" value="Cat. II" data-auto-check="rec_pgh" /><span>Cat. II</span></label>
+            <label class="form-check"><input type="checkbox" name="rec_pgh_cat" value="Cat. III" data-auto-check="rec_pgh" /><span>Cat. III</span></label>
+          </div>
+
+          <div class="pl-1">
+            <label class="form-check"><input type="checkbox" id="rec_tbdc" /><span>For referral to TB Diagnostic Committee (TBDC)</span></label>
+          </div>
+
+          <div class="pl-1 space-y-0.5">
+            <div id="rec_opd_group" class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+              <label class="form-check"><input type="checkbox" id="rec_opd" /><span>Start TB treatment as out-patient. For referral to peripheral DOTS facility:</span></label>
+              <label class="form-check"><input type="checkbox" name="rec_opd_cat" value="Cat. I" data-auto-check="rec_opd" /><span>Cat. I</span></label>
+              <label class="form-check"><input type="checkbox" name="rec_opd_cat" value="Cat. II" data-auto-check="rec_opd" /><span>Cat. II</span></label>
+              <label class="form-check"><input type="checkbox" name="rec_opd_cat" value="Cat. III" data-auto-check="rec_opd" /><span>Cat. III</span></label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 print-grid-2 gap-2 pl-4">
+              <div class="flex items-center gap-1">
+                <span class="font-semibold whitespace-nowrap">Name:</span>
+                <input type="text" id="rec_opd_name" class="form-input flex-1" placeholder="Peripheral DOTS facility name" data-auto-check="rec_opd" />
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="font-semibold whitespace-nowrap">Address:</span>
+                <input type="text" id="rec_opd_addr" class="form-input flex-1" placeholder="Facility address" data-auto-check="rec_opd" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 print-grid-2 gap-2 pl-1">
+            <label class="form-check"><input type="checkbox" id="rec_ownmeds" /><span>Patient prefers to buy his/her own medicines.</span></label>
+            <div class="flex items-center gap-1">
+              <label class="form-check whitespace-nowrap"><input type="checkbox" id="rec_others" /><span>Others: (specify)</span></label>
+              <input type="text" id="rec_others_txt" class="form-input flex-1" placeholder="Specify recommendation" data-auto-check="rec_others" />
+            </div>
+          </div>
+        </div>
+
+        <div class="p-1.5 print-p">
+          <label class="form-check font-bold">
+            <input type="checkbox" id="dischargeReferral" />
+            <span>20. Prior to discharge patient needs referral form to peripheral TB DOTS facility</span>
+          </label>
+        </div>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- =========================================================================
+       COMPACT IN-PAGE MODAL (Replaces alert / confirm)
+       ========================================================================= -->
+  <div id="customModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
+      <div class="px-4 py-3 bg-[#7b1113] text-white flex items-center justify-between">
+        <h2 id="modalTitle" class="font-bold text-sm">Notice</h2>
+        <button type="button" id="modalCloseX" class="text-white/80 hover:text-white text-lg leading-none cursor-pointer">&times;</button>
+      </div>
+      <div class="p-4 text-sm text-slate-700"><p id="modalBody"></p></div>
+      <div id="modalActions" class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT (Data-Driven Rendering, Inference & Validation)
+       ========================================================================= -->
+  <script>
+    // Wikimedia UP PGH Logo Loader with PNG & inline SVG fallback
+    function handleLogoError(img) {
+      if (!img.dataset.retryPng) {
+        img.dataset.retryPng = '1';
+        img.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/UP_PGH_logo.svg?width=300';
+      } else {
+        img.style.display = 'none';
+        const fb = document.getElementById('pghLogoFallback');
+        if (fb) fb.style.display = 'flex';
+      }
+    }
+
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+      const form = $('tbReferralForm');
+
+      /* -----------------------------------------------------------------------
+         DATA DEFINITIONS & DYNAMIC ROW RENDERING
+         ----------------------------------------------------------------------- */
+      const SYMPTOMS = [
+        ['cough', 'Cough'], ['sputum', 'Sputum production'], ['hemoptysis', 'Hemoptysis'],
+        ['fever', 'Fever'], ['weightloss', 'Weight loss'], ['tiredness', 'Tiredness'],
+        ['chestpain', 'Chest/back pain'], ['dyspnea', 'Dyspnea']
+      ];
+
+      const PAST_DRUGS = [
+        ['inh', 'INH'], ['rmp', 'RMP'], ['pza', 'PZA'], ['emb', 'EMB'], ['strep', 'Strep']
+      ];
+
+      // Build Section 3 Symptoms list
+      $('symptomsList').innerHTML = SYMPTOMS.map(([key, label]) => `
+        <div class="flex items-center gap-1.5">
+          <label class="form-check w-[112px] shrink-0">
+            <input type="checkbox" id="sym_${key}" /><span>${label}</span>
+          </label>
+          <input type="text" id="sym_${key}_dur" class="form-input flex-1" placeholder="duration" data-auto-check="sym_${key}" />
+        </div>
+      `).join('');
+
+      // Build Section 6a Past Anti-TB Drugs table
+      $('pastDrugsBody').innerHTML = PAST_DRUGS.map(([key, label]) => `
+        <tr>
+          <td class="border border-black px-1 py-0.5">
+            <label class="form-check"><input type="checkbox" id="drug_${key}" /><span>${label}</span></label>
+          </td>
+          <td class="border border-black px-1 py-0.5">
+            <input type="text" id="drug_${key}_dates" class="form-input w-full" placeholder="MM/YY - MM/YY" data-auto-check="drug_${key}" />
+          </td>
+          <td id="dur_${key}_cell" class="border border-black px-1 py-0.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="form-check"><input type="checkbox" name="dur_${key}" value="<1 month" /><span>&lt;1 month</span></label>
+              <label class="form-check"><input type="checkbox" name="dur_${key}" value="1 month or >" /><span>1 month or &gt;</span></label>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      // Dynamic Section 2 "Other Labs" rows
+      const otherLabsContainer = $('otherLabsContainer');
+      let otherLabSeq = 0;
+
+      function addOtherLabRow(isDefault = false) {
+        const idx = otherLabSeq++;
+        const row = document.createElement('div');
+        row.className = 'other-lab-row grid grid-cols-1 sm:grid-cols-12 print-grid-12 gap-1 items-center';
+        row.dataset.default = isDefault ? '1' : '0';
+        row.innerHTML = `
+          <label class="form-check sm:col-span-4 print-col-4 w-full">
+            <input type="checkbox" id="lab_chk_${idx}" class="other-lab-chk" ${isDefault ? '' : 'checked'} />
+            <span>Others:</span>
+            <input type="text" id="lab_spec_${idx}" class="form-input flex-1 other-lab-spec" placeholder="Specify lab/test" />
+          </label>
+          <input type="text" id="lab_txt_${idx}" class="form-input sm:col-span-6 print-col-6 other-lab-txt" placeholder="Result / remarks" />
+          <div class="sm:col-span-2 print-col-2 flex items-center gap-1">
+            <input type="date" id="lab_date_${idx}" class="form-input w-full other-lab-date" title="Other Test Date" />
+            ${isDefault ? '' : '<button type="button" class="no-print remove-lab-btn" title="Remove lab">&times;</button>'}
+          </div>
+        `;
+
+        const chk = row.querySelector('.other-lab-chk');
+        const spec = row.querySelector('.other-lab-spec');
+        const txt = row.querySelector('.other-lab-txt');
+        const dateEl = row.querySelector('.other-lab-date');
+
+        [spec, txt].forEach(el => el.addEventListener('input', () => {
+          if (el.value.trim()) chk.checked = true;
+        }));
+        dateEl.addEventListener('change', () => { if (dateEl.value) chk.checked = true; });
+
+        const rmBtn = row.querySelector('.remove-lab-btn');
+        if (rmBtn) rmBtn.addEventListener('click', () => { row.remove(); syncUI(); });
+
+        otherLabsContainer.appendChild(row);
+        syncUI();
+        return spec;
+      }
+
+      $('btnAddOtherLab').addEventListener('click', () => addOtherLabRow(false).focus());
+
+      /* -----------------------------------------------------------------------
+         CONDITIONAL REQUIRED RULES (Required ONLY when checkbox is selected)
+         ----------------------------------------------------------------------- */
+      const COND_RULES = [
+        ['ref_ward', 'ref_ward_text', 'Referring Unit (Ward)', 'Specify Ward.'],
+        ['ref_bed', 'ref_bed_text', 'Referring Unit (Bed)', 'Specify Bed #.'],
+        ['ref_others', 'ref_others_text', 'Referring Unit (Others)', 'Specify referring unit.'],
+        ['diag_dssm_chk', 'diag_dssm_dd', 'DSSM Result', 'Select DSSM result.'],
+        ['diag_xpert_chk', 'diag_xpert_dd', 'Sputum GenXpert Result', 'Select GeneXpert result.'],
+        ['diag_afb_chk', 'diag_afb_dd', 'Tissue/Fluid AFB Result', 'Select AFB result.'],
+        ['diag_histo_chk', 'diag_histo_txt', 'Histopath/Cytology Report', 'Enter report details.'],
+        ['diag_cxr_chk', 'diag_cxr_dd', 'Chest X-ray Result', 'Select Chest X-ray finding.'],
+        ...SYMPTOMS.map(([k, lbl]) => [`sym_${k}`, `sym_${k}_dur`, `${lbl} Duration`, `Enter ${lbl.toLowerCase()} duration.`]),
+        ['dx_eptb', 'dx_eptb_spec', 'Diagnosis (EPTB Site)', 'Specify EPTB site.'],
+        ['tbdc_8d', 'tbdc_8d_txt', 'TBDC Diagnosis (8d Others)', 'Specify other diagnosis.'],
+        ['rec_opd', 'rec_opd_name', 'Peripheral DOTS Facility', 'Enter peripheral DOTS facility name.'],
+        ['rec_others', 'rec_others_txt', 'Reply Slip (Others)', 'Specify other recommendation.']
+      ];
+
+      /* -----------------------------------------------------------------------
+         UTILITIES: MODAL, DATES, MUTUAL EXCLUSIVITY, PRINT CLEANUP
+         ----------------------------------------------------------------------- */
+      function openModal(title, body, buttons) {
+        $('modalTitle').textContent = title;
+        $('modalBody').textContent = body;
+        const actions = $('modalActions');
+        actions.innerHTML = '';
+        buttons.forEach(({ label, primary, onClick }) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = label;
+          btn.className = primary
+            ? 'px-3 py-1.5 rounded-md text-xs font-semibold bg-[#7b1113] text-white hover:bg-[#5c0c0e] cursor-pointer'
+            : 'px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer';
+          btn.addEventListener('click', () => { closeModal(); if (onClick) onClick(); });
+          actions.appendChild(btn);
+        });
+        $('customModal').classList.replace('hidden', 'flex');
+      }
+
+      function closeModal() { $('customModal').classList.replace('flex', 'hidden'); }
+      $('modalCloseX').addEventListener('click', closeModal);
+      $('customModal').addEventListener('click', (e) => { if (e.target.id === 'customModal') closeModal(); });
+
+      function parseValidDate(str) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+        if (!m) return null;
+        const [y, mo, d] = [+m[1], +m[2], +m[3]];
+        if (y < 1900 || y > 2100) return null;
+        const dt = new Date(y, mo - 1, d);
+        return (dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d) ? dt : null;
+      }
+
+      function makeExclusive(name, onChange) {
+        const boxes = $$(`input[name="${name}"]`);
+        boxes.forEach(cb => cb.addEventListener('change', () => {
+          if (cb.checked) boxes.forEach(o => { if (o !== cb) o.checked = false; });
+          if (onChange) onChange(cb.checked ? cb.value : '');
+        }));
+      }
+
+      function setGroupVal(name, val) {
+        $$(`input[name="${name}"]`).forEach(cb => { cb.checked = (cb.value === val); });
+      }
+
+      function getPastTbVal() {
+        return $('pastTbYes').checked ? 'Yes' : ($('pastTbNo').checked ? 'No' : '');
+      }
+
+      function togglePastTbDetails(val) {
+        const disabled = val === 'No';
+        $('pastTbDetails').classList.toggle('section-disabled', disabled);
+        $$('input, select, textarea', $('pastTbDetails')).forEach(el => { el.disabled = disabled; });
+      }
+
+      function setCondReq(el, isReq) {
+        if (!el) return;
+        el.required = Boolean(isReq);
+        el.classList.toggle('cond-required', Boolean(isReq && !el.value.trim()));
+        if (!isReq) el.classList.remove('field-invalid');
+      }
+
+      // Sync empty-print helpers and conditional required visual cues
+      function syncUI() {
+        $$('input[type="date"]', form).forEach(el => el.classList.toggle('empty-date', !el.value));
+        $$('select', form).forEach(el => el.classList.toggle('empty-select', !el.value));
+
+        COND_RULES.forEach(([chkId, targetId]) => setCondReq($(targetId), $(chkId)?.checked));
+        setCondReq($('relationOther'), $('relationDropdown').value === 'Others');
+
+        const pastOff = getPastTbVal() === 'No';
+        PAST_DRUGS.forEach(([k]) => {
+          const on = !pastOff && $(`drug_${k}`).checked;
+          setCondReq($(`drug_${k}_dates`), on);
+          if (!on) $(`dur_${k}_cell`).classList.remove('group-invalid');
+        });
+
+        $$('.other-lab-row', otherLabsContainer).forEach(row => {
+          const on = row.querySelector('.other-lab-chk').checked;
+          setCondReq(row.querySelector('.other-lab-spec'), on);
+          setCondReq(row.querySelector('.other-lab-txt'), on);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         AUTO-COMPUTATION & CLINICAL INFERENCE ENGINE
+         ----------------------------------------------------------------------- */
+      const edited = new Set();
+      const markEdited = (k, el) => { edited.add(k); if (el) el.classList.remove('auto-inferred'); };
+
+      function computeAge() {
+        const ageEl = $('computedAge');
+        const dob = parseValidDate($('birthdate').value);
+        if (!$('birthdate').value) { ageEl.value = ''; ageEl.classList.remove('auto-inferred'); return; }
+        if (!dob) { ageEl.value = 'Invalid'; ageEl.classList.remove('auto-inferred'); return; }
+
+        const ref = parseValidDate($('dateOfReferral').value) || new Date();
+        ref.setHours(0, 0, 0, 0);
+        if (dob > ref) { ageEl.value = 'Future'; ageEl.classList.remove('auto-inferred'); return; }
+
+        let yrs = ref.getFullYear() - dob.getFullYear();
+        let mos = ref.getMonth() - dob.getMonth();
+        let days = ref.getDate() - dob.getDate();
+        if (days < 0) { mos--; days += new Date(ref.getFullYear(), ref.getMonth(), 0).getDate(); }
+        if (mos < 0) { yrs--; mos += 12; }
+
+        if (yrs > 125) { ageEl.value = '>125y'; ageEl.classList.remove('auto-inferred'); return; }
+        ageEl.value = yrs >= 1 ? `${yrs} yr${yrs === 1 ? '' : 's'}` : (mos >= 1 ? `${mos} mo${mos === 1 ? '' : 's'}` : `${days} d`);
+        ageEl.classList.add('auto-inferred');
+      }
+
+      const HOUSEHOLD_RELS = new Set(['Spouse', 'Parent', 'Child', 'Sibling', 'Guardian']);
+      function inferContactAddress() {
+        if (edited.has('contactAddress')) return;
+        const pAddr = $('patientAddress').value.trim();
+        const cAddr = $('contactAddress');
+        if (pAddr && HOUSEHOLD_RELS.has($('relationDropdown').value)) {
+          cAddr.value = pAddr;
+          cAddr.classList.add('auto-inferred');
+        } else if (!pAddr && cAddr.classList.contains('auto-inferred')) {
+          cAddr.value = '';
+          cAddr.classList.remove('auto-inferred');
+        }
+      }
+
+      function autoSetPastTbYes() {
+        $('pastTbYes').checked = true;
+        $('pastTbNo').checked = false;
+        togglePastTbDetails('Yes');
+      }
+
+      function runInferences() {
+        const dssm = $('diag_dssm_dd').value;
+        const xpert = $('diag_xpert_dd').value;
+        const afb = $('diag_afb_dd').value;
+        const histo = $('diag_histo_txt').value;
+        const cxr = $('diag_cxr_dd').value;
+
+        const isDssmPos = dssm.startsWith('Positive') || dssm === 'Scanty';
+        const isXpertPos = xpert.startsWith('MTB Detected');
+        const isRifRes = xpert === 'MTB Detected - Rif Resistance Detected';
+        const isCxrPtb = cxr === 'Suggestive of PTB' || cxr === 'Suggestive of Active PTB';
+        const isCxrEff = cxr === 'Pleural Effusion';
+        const isAfbPos = afb === 'Positive';
+        const isHistoTb = /\b(granuloma|caseat|tubercul|mtb|afb|koch)\b/i.test(histo);
+
+        const bactConf = isDssmPos || isXpertPos || isAfbPos;
+        const pastVal = getPastTbVal();
+        const cls = pastVal === 'Yes' ? 'Re-treatment' : (pastVal === 'No' ? 'New' : '');
+        const cat = cls === 'Re-treatment' ? 'II' : 'I';
+
+        // Section 7: PTB / EPTB / Impression
+        if (!edited.has('dx_ptb') && (isDssmPos || isXpertPos || isCxrPtb)) $('dx_ptb').checked = true;
+        if (!edited.has('dx_eptb') && (isAfbPos || isHistoTb || isCxrEff)) $('dx_eptb').checked = true;
+        if (!edited.has('dx_eptb_spec') && isCxrEff && $('dx_eptb').checked) {
+          $('dx_eptb_spec').value = 'Pleural (Pleural Effusion)';
+          $('dx_eptb_spec').classList.add('auto-inferred');
+        }
+
+        const impEl = $('dx_impression');
+        if (!edited.has('dx_impression')) {
+          const hasPtb = $('dx_ptb').checked, hasEptb = $('dx_eptb').checked;
+          if (hasPtb || hasEptb) {
+            const sites = [];
+            if (hasPtb) sites.push('PTB');
+            if (hasEptb) {
+              const s = $('dx_eptb_spec').value.trim();
+              sites.push(s ? `EPTB (${s})` : 'EPTB');
+            }
+            const parts = [bactConf ? 'Bacteriologically Confirmed' : 'Clinically Diagnosed', sites.join(' & ')];
+            if (cls) parts.push(cls);
+            impEl.value = parts.join(', ') + (isRifRes ? ' - Rifampicin-Resistant (RR-TB)' : '');
+            impEl.classList.add('auto-inferred');
+          } else if (impEl.classList.contains('auto-inferred')) {
+            impEl.value = '';
+            impEl.classList.remove('auto-inferred');
+          }
+        }
+
+        // Section 8a & 9: TBDC New/Re-treatment & Treatment Category
+        const activeTb = $('tbdc_8a').checked;
+        if (activeTb && !edited.has('tbdc_8a_sub') && cls) setGroupVal('tbdc_8a_sub', cls);
+
+        if (activeTb) {
+          if (!edited.has('tbdc_rx')) { $('tbdc_rx_yes').checked = true; $('tbdc_rx_no').checked = false; }
+          if (!edited.has('tbdc_cat') && $('tbdc_rx_yes').checked) setGroupVal('tbdc_cat', cat);
+          if (!edited.has('tbdc_action') && cls) setGroupVal('tbdc_action', cls === 'Re-treatment' ? 'Re-start' : 'Start');
+        } else if (($('tbdc_8b').checked || $('tbdc_8c').checked) && !edited.has('tbdc_rx')) {
+          $('tbdc_rx_no').checked = true;
+          $('tbdc_rx_yes').checked = false;
+          if (!edited.has('tbdc_cat')) setGroupVal('tbdc_cat', '');
+        }
+
+        // Section 19: Reply Slip Category
+        if ($('rec_pgh').checked && !edited.has('rec_pgh_cat')) setGroupVal('rec_pgh_cat', `Cat. ${cat}`);
+        if ($('rec_opd').checked && !edited.has('rec_opd_cat')) setGroupVal('rec_opd_cat', `Cat. ${cat}`);
+
+        // Section 20: Inpatient discharge referral reminder
+        if (!edited.has('dischargeReferral')) {
+          const inpatient = $('ref_ward').checked || $('ref_bed').checked || $('ref_paybed').checked;
+          const tbCase = $('dx_ptb').checked || $('dx_eptb').checked || $('rec_pgh').checked;
+          $('dischargeReferral').checked = Boolean(inpatient && tbCase);
+        }
+
+        syncUI();
+      }
+
+      /* -----------------------------------------------------------------------
+         EVENT WIRING
+         ----------------------------------------------------------------------- */
+      // Case No.: digits only (max 7)
+      $('caseNumber').addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 7);
+        if (/^\d{7}$/.test(e.target.value)) e.target.classList.remove('field-invalid');
+      });
+
+      $('birthdate').addEventListener('input', computeAge);
+      $('birthdate').addEventListener('change', computeAge);
+      $('dateOfReferral').addEventListener('change', computeAge);
+
+      // Relation to patient & household address mirror
+      $('relationDropdown').addEventListener('change', () => {
+        const isOther = $('relationDropdown').value === 'Others';
+        $('relationOther').classList.toggle('hidden', !isOther);
+        if (isOther) $('relationOther').focus(); else $('relationOther').value = '';
+        inferContactAddress();
+        syncUI();
+      });
+      $('patientAddress').addEventListener('input', inferContactAddress);
+      $('contactAddress').addEventListener('input', (e) => markEdited('contactAddress', e.target));
+
+      // Mutually exclusive checkbox groups
+      makeExclusive('sexCheck');
+      makeExclusive('pastTbCheck', (val) => { markEdited('pastTb'); togglePastTbDetails(val); runInferences(); });
+      makeExclusive('pastOutcome', (val) => { if (val) autoSetPastTbYes(); runInferences(); });
+      makeExclusive('tbdc_8a_sub', () => { markEdited('tbdc_8a_sub'); runInferences(); });
+      makeExclusive('tbdc_cat', (val) => {
+        markEdited('tbdc_cat');
+        if (val) { $('tbdc_rx_yes').checked = true; $('tbdc_rx_no').checked = false; }
+      });
+      makeExclusive('tbdc_action', () => markEdited('tbdc_action'));
+      makeExclusive('rec_pgh_cat', (val) => { markEdited('rec_pgh_cat'); if (val) $('rec_pgh').checked = true; });
+      makeExclusive('rec_opd_cat', (val) => { markEdited('rec_opd_cat'); if (val) $('rec_opd').checked = true; });
+
+      // Past anti-TB drugs (6a)
+      PAST_DRUGS.forEach(([k]) => {
+        $(`drug_${k}`).addEventListener('change', (e) => { if (e.target.checked) autoSetPastTbYes(); runInferences(); });
+        makeExclusive(`dur_${k}`, (val) => {
+          if (val) { $(`drug_${k}`).checked = true; autoSetPastTbYes(); }
+          runInferences();
+        });
+      });
+
+      // Past illness keyword -> Past TB = Yes
+      $('pastIllness').addEventListener('input', (e) => {
+        if (!edited.has('pastTb') && /\b(ptb|tuberculosis|anti-?tb|dots|koch|rifampicin|isoniazid)\b/i.test(e.target.value)) {
+          autoSetPastTbYes();
+          runInferences();
+        }
+      });
+
+      // Manual edit tracking on inferable fields
+      ['dx_ptb', 'dx_eptb', 'dischargeReferral'].forEach(id => {
+        $(id).addEventListener('change', () => { markEdited(id); runInferences(); });
+      });
+      ['dx_eptb_spec', 'dx_impression'].forEach(id => {
+        $(id).addEventListener('input', (e) => markEdited(id, e.target));
+      });
+
+      // Section 8 & 9 toggles
+      $('tbdc_8a').addEventListener('change', (e) => { if (e.target.checked) $('tbdc_8b').checked = false; runInferences(); });
+      $('tbdc_8b').addEventListener('change', (e) => {
+        if (e.target.checked) { $('tbdc_8a').checked = false; setGroupVal('tbdc_8a_sub', ''); }
+        runInferences();
+      });
+      $('tbdc_8c').addEventListener('change', runInferences);
+      $('tbdc_rx_yes').addEventListener('change', (e) => {
+        markEdited('tbdc_rx');
+        if (e.target.checked) $('tbdc_rx_no').checked = false;
+        runInferences();
+      });
+      $('tbdc_rx_no').addEventListener('change', (e) => {
+        markEdited('tbdc_rx');
+        if (e.target.checked) { $('tbdc_rx_yes').checked = false; setGroupVal('tbdc_cat', ''); }
+        syncUI();
+      });
+      $('rec_pgh').addEventListener('change', runInferences);
+      $('rec_opd').addEventListener('change', runInferences);
+
+      // Global form delegation for auto-check, inference triggers, and clearing errors
+      form.addEventListener('input', (e) => {
+        const el = e.target;
+        el.classList.remove('field-invalid');
+        if (el.dataset.autoCheck && el.value.trim()) {
+          const target = $(el.dataset.autoCheck);
+          if (target) target.checked = true;
+          if (el.dataset.autoCheck.startsWith('drug_')) autoSetPastTbYes();
+        }
+        if (el.id === 'diag_histo_txt') runInferences();
+        syncUI();
+      });
+
+      form.addEventListener('change', (e) => {
+        const el = e.target;
+        el.classList.remove('field-invalid');
+        if (el.dataset.autoCheck) {
+          const target = $(el.dataset.autoCheck);
+          if (target && (el.type === 'checkbox' ? el.checked : Boolean(el.value))) {
+            target.checked = true;
+          }
+        }
+        if (el.name === 'ref_unit') $('referringUnitGroup').classList.remove('group-invalid');
+        if (el.name === 'sexCheck') $('sexGroup').classList.remove('group-invalid');
+        if (el.id.startsWith('diag_') || el.name === 'ref_unit') runInferences();
+        syncUI();
+      });
+
+      /* -----------------------------------------------------------------------
+         VALIDATION ENGINE
+         ----------------------------------------------------------------------- */
+      function clearValidationUI() {
+        $$('.field-invalid', form).forEach(el => el.classList.remove('field-invalid'));
+        $$('.group-invalid', form).forEach(el => el.classList.remove('group-invalid'));
+      }
+
+      function validateForm() {
+        clearValidationUI();
+        const errors = [];
+        const addErr = (focusId, label, markEl = $(focusId), isGroup = false) => {
+          if (markEl) markEl.classList.add(isGroup ? 'group-invalid' : 'field-invalid');
+          errors.push({ id: focusId, label });
+        };
+
+        // 1. Referring Unit (at least one)
+        if (!$$('input[name="ref_unit"]').some(cb => cb.checked)) {
+          addErr('ref_opd', 'Referring Unit: select at least one referring unit.', $('referringUnitGroup'), true);
+        }
+
+        // 2. Date of Referral (valid calendar date)
+        if (!parseValidDate($('dateOfReferral').value)) {
+          addErr('dateOfReferral', 'Date of Referral: enter a valid date.');
+        }
+
+        // 3. Case Number (exact 7 digits)
+        if (!/^\d{7}$/.test($('caseNumber').value.trim())) {
+          addErr('caseNumber', 'Case Number: must be an exact 7-digit number.');
+        }
+
+        // 4. Last Name & First Name (min 2 characters each)
+        if ($('lastName').value.trim().length < 2) {
+          addErr('lastName', 'Last Name: must be at least 2 characters.');
+        }
+        if ($('firstName').value.trim().length < 2) {
+          addErr('firstName', 'First Name: must be at least 2 characters.');
+        }
+
+        // 5. Birthdate (valid, not future, <= 125 yrs)
+        const dob = parseValidDate($('birthdate').value);
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        if (!dob) {
+          addErr('birthdate', 'Birthdate: select a valid date.');
+        } else if (dob > today) {
+          addErr('birthdate', 'Birthdate: cannot be in the future.');
+        } else if (today.getFullYear() - dob.getFullYear() > 125) {
+          addErr('birthdate', 'Birthdate: age cannot exceed 125 years.');
+        }
+
+        // 6. Sex (required)
+        if (!$$('input[name="sexCheck"]').some(cb => cb.checked)) {
+          addErr('sexMale', 'Sex: select Male or Female.', $('sexGroup'), true);
+        }
+
+        // 7. Phone numbers (if provided, must have 7-15 digits)
+        [['patientContact', 'Patient Contact No.'], ['contactPhone', 'Contact Person Phone'], ['doctorPhone', "Doctor's Cellphone No."]].forEach(([id, lbl]) => {
+          const val = $(id).value.trim();
+          if (val) {
+            const digits = val.replace(/\D/g, '');
+            if (digits.length < 7 || digits.length > 15 || !/^[\d\s+\-()]+$/.test(val)) {
+              addErr(id, `${lbl}: enter a valid phone number (7-15 digits).`);
+            }
+          }
+        });
+
+        // 8. Conditional Required Inputs (ONLY when checkbox / Others is selected)
+        COND_RULES.forEach(([chkId, targetId, lbl, msg]) => {
+          if ($(chkId)?.checked && !$(targetId).value.trim()) {
+            addErr(targetId, `${lbl}: ${msg}`);
+          }
+        });
+
+        if ($('relationDropdown').value === 'Others' && $('relationOther').value.trim().length < 2) {
+          addErr('relationOther', 'Relation to Patient: specify relation.');
+        }
+
+        // 9. Dynamic Other Labs (Section 2)
+        const otherRows = $$('.other-lab-row', otherLabsContainer);
+        otherRows.forEach((row, i) => {
+          const tag = otherRows.length > 1 ? `Other Lab #${i + 1}` : 'Other Lab';
+          const chk = row.querySelector('.other-lab-chk');
+          const spec = row.querySelector('.other-lab-spec');
+          const txt = row.querySelector('.other-lab-txt');
+          const dt = row.querySelector('.other-lab-date');
+
+          if (chk.checked) {
+            if (spec.value.trim().length < 2) addErr(spec.id, `${tag}: specify lab/test name.`);
+            if (!txt.value.trim()) addErr(txt.id, `${tag}: enter result or remarks.`);
+          }
+          if (dt.value && !parseValidDate(dt.value)) addErr(dt.id, `${tag} Date: invalid date.`);
+        });
+
+        // 10. Past Anti-TB Treatment (Section 6)
+        if ($('pastTbYes').checked) {
+          const checkedDrugs = PAST_DRUGS.filter(([k]) => $(`drug_${k}`).checked);
+          const hasOutcome = $$('input[name="pastOutcome"]').some(cb => cb.checked);
+          if (!checkedDrugs.length && !hasOutcome) {
+            addErr('drug_inh', 'Past Anti-TB Treatment (Yes): check at least one drug (6a) or outcome (6b).', $('pastTbHeader'), true);
+          }
+          checkedDrugs.forEach(([k, name]) => {
+            if (!$(`drug_${k}_dates`).value.trim()) addErr(`drug_${k}_dates`, `Past Drug (${name}): enter dates given.`);
+            if (!$$(`input[name="dur_${k}"]`).some(cb => cb.checked)) {
+              addErr(`drug_${k}`, `Past Drug (${name}): select duration of intake.`, $(`dur_${k}_cell`), true);
+            }
+          });
+        }
+
+        // 11. Conditional Checkbox Sub-groups (Sections 8a, 9, 19)
+        if ($('tbdc_8a').checked && !$$('input[name="tbdc_8a_sub"]').some(cb => cb.checked)) {
+          addErr('tbdc_8a', 'TBDC Diagnosis (8a Active TB): select New or Re-treatment.', $('tbdc_8a_box'), true);
+        }
+        if ($('tbdc_rx_yes').checked && !$$('input[name="tbdc_cat"]').some(cb => cb.checked)) {
+          addErr('tbdc_rx_yes', 'TBDC Recommendations (9): select Category I, II, or III.', $('tbdc_cat_group'), true);
+        }
+        if ($('rec_pgh').checked && !$$('input[name="rec_pgh_cat"]').some(cb => cb.checked)) {
+          addErr('rec_pgh', 'Reply Slip (19 - PGH DOTS): select Cat. I, II, or III.', $('rec_pgh_group'), true);
+        }
+        if ($('rec_opd').checked && !$$('input[name="rec_opd_cat"]').some(cb => cb.checked)) {
+          addErr('rec_opd', 'Reply Slip (19 - Out-patient): select Cat. I, II, or III.', $('rec_opd_group'), true);
+        }
+
+        // 12. Optional Date Inputs (must be valid calendar date if filled)
+        [
+          ['diag_dssm_date', 'DSSM Date'], ['diag_xpert_date', 'GeneXpert Date'],
+          ['diag_afb_date', 'AFB Date'], ['diag_histo_date', 'Histopath Date'],
+          ['diag_cxr_date', 'Chest X-ray Date'], ['tbdcMeetingDate', 'TBDC Meeting Date'],
+          ['dateReceivedUnit', 'Date Received (Unit)'], ['replyDateReceived', 'Reply Slip Date Received'],
+          ['replyDateEvaluated', 'Reply Slip Date Evaluated']
+        ].forEach(([id, lbl]) => {
+          const val = $(id).value;
+          if (val && !parseValidDate(val)) addErr(id, `${lbl}: enter a valid date.`);
+        });
+
+        renderValidationBanner(errors);
+        return errors;
+      }
+
+      function renderValidationBanner(errors) {
+        const list = $('validationErrorList');
+        list.innerHTML = '';
+
+        if (!errors.length) {
+          $('statusDot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+          $('statusText').textContent = 'Form Valid';
+          $('validationBanner').classList.add('hidden');
+          return;
+        }
+
+        $('statusDot').className = 'w-2 h-2 rounded-full bg-red-400';
+        $('statusText').textContent = `${errors.length} Issue${errors.length === 1 ? '' : 's'}`;
+        $('validationBannerTitle').textContent = `Please fix ${errors.length} issue${errors.length === 1 ? '' : 's'} before printing:`;
+
+        errors.forEach(err => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'text-left hover:underline cursor-pointer';
+          btn.textContent = err.label;
+          btn.addEventListener('click', () => {
+            const el = $(err.id);
+            if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el.focus(), 200); }
+          });
+          li.appendChild(btn);
+          list.appendChild(li);
+        });
+        $('validationBanner').classList.remove('hidden');
+      }
+
+      $('btnCloseBanner').addEventListener('click', () => $('validationBanner').classList.add('hidden'));
+
+      /* -----------------------------------------------------------------------
+         TOOLBAR ACTIONS
+         ----------------------------------------------------------------------- */
+      $('btnValidate').addEventListener('click', () => {
+        if (validateForm().length) window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      $('btnPrint').addEventListener('click', () => {
+        syncUI();
+        const errs = validateForm();
+        if (!errs.length) {
+          window.print();
+        } else {
+          openModal(
+            'Validation Issues Found',
+            `There ${errs.length === 1 ? 'is 1 field' : `are ${errs.length} fields`} with missing or invalid data. Fix them first or print anyway?`,
+            [
+              { label: 'Fix Issues', primary: true, onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
+              { label: 'Print Anyway', primary: false, onClick: () => setTimeout(() => window.print(), 150) }
+            ]
+          );
+        }
+      });
+
+      $('btnClear').addEventListener('click', () => {
+        openModal('Clear All Fields?', 'This will reset the entire form.', [
+          { label: 'Cancel', primary: false },
+          {
+            label: 'Clear Form',
+            primary: true,
+            onClick: () => {
+              form.reset();
+              edited.clear();
+              $$('.other-lab-row[data-default="0"]', otherLabsContainer).forEach(r => r.remove());
+              $$('.auto-inferred, .cond-required', form).forEach(el => el.classList.remove('auto-inferred', 'cond-required'));
+              $('computedAge').value = '';
+              $('relationOther').classList.add('hidden');
+              togglePastTbDetails('');
+              clearValidationUI();
+              $('validationBanner').classList.add('hidden');
+              $('statusDot').className = 'w-2 h-2 rounded-full bg-amber-300';
+              $('statusText').textContent = 'Not Validated';
+              setDefaultReferralDate();
+              syncUI();
+            }
+          }
+        ]);
+      });
+
+      /* -----------------------------------------------------------------------
+         INITIALIZATION
+         ----------------------------------------------------------------------- */
+      function setDefaultReferralDate() {
+        const ref = $('dateOfReferral');
+        if (!ref.value) {
+          const d = new Date();
+          ref.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        addOtherLabRow(true);
+        setDefaultReferralDate();
+        syncUI();
+      });
+    })();
+  </script>
+</body>
+</html>
