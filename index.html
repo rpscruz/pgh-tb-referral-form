@@ -149,22 +149,98 @@
     }
     .remove-lab-btn:hover { background: #fecaca; }
 
-    /* Print-Only Overflow Badges & Addendum Page 2 (Hidden on Screen & When Empty) */
-    .print-cont-badge { display: none; }
-    #printAddendum { display: none; }
+    /* Print-Only Textarea Mirror (Hidden on Screen, Expands Cleanly on Print) */
+    .print-textarea-mirror {
+      display: none;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
 
     /* =========================================================================
-       PRINT / EXPORT TO PDF STYLES (Guaranteed 1-Page Main Form + Auto Addendum)
+       SHARED PRINT LAYOUT (Used for Synchronous Measurement & Actual Print)
+       ========================================================================= */
+    body.print-measure .no-print { display: none !important; }
+    body.print-measure .form-sheet {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 8.06in !important;
+      max-width: 8.06in !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      font-size: 8.3px !important;
+      line-height: 1.13 !important;
+    }
+    body.print-measure .print-header-wrap { margin-bottom: 3px !important; position: relative !important; }
+    body.print-measure .print-form-code { position: absolute !important; top: 0 !important; left: 0 !important; margin: 0 !important; font-size: 7.6px !important; }
+    body.print-measure #pghLogoWrap { width: 48px !important; height: 38px !important; }
+    body.print-measure .print-hosp-name { font-size: 12.2px !important; }
+    body.print-measure .print-hosp-sub { font-size: 7.8px !important; line-height: 1.08 !important; }
+    body.print-measure .print-form-title { font-size: 9.8px !important; margin-top: 2px !important; padding: 1.5px 0 !important; }
+    body.print-measure .pgh-sec-title { font-size: 8.5px !important; }
+    body.print-measure .form-input,
+    body.print-measure .form-select {
+      font-size: 8.3px !important;
+      line-height: 1.12 !important;
+      padding: 0 2px !important;
+      height: 13px !important;
+    }
+    body.print-measure .form-textarea { display: none !important; }
+    body.print-measure .print-textarea-mirror {
+      display: block !important;
+      font-size: 8.2px !important;
+      line-height: 1.15 !important;
+      padding: 1px 0 !important;
+    }
+    body.print-measure .print-textarea-mirror[data-mirror-for="otherHistory"],
+    body.print-measure .print-textarea-mirror[data-mirror-for="peFindings"] { min-height: 30px !important; }
+    body.print-measure .print-textarea-mirror[data-mirror-for="presentTreatment"],
+    body.print-measure .print-textarea-mirror[data-mirror-for="pastIllness"] { min-height: 24px !important; }
+    body.print-measure .print-textarea-mirror[data-mirror-for="pastRemarks"] { min-height: 46px !important; }
+    body.print-measure .form-check { gap: 2.5px !important; }
+    body.print-measure .form-check input[type="checkbox"] { width: 9.5px !important; height: 9.5px !important; }
+    body.print-measure .form-sheet .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5px !important; }
+    body.print-measure .form-sheet .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1px !important; }
+    body.print-measure .form-sheet table th,
+    body.print-measure .form-sheet table td { padding: 1.5px 3px !important; font-size: 8.1px !important; }
+    body.print-measure .print-grid-12 { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
+    body.print-measure .print-grid-4 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    body.print-measure .print-grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    body.print-measure .print-grid-2 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    body.print-measure .print-col-2 { grid-column: span 2 / span 2 !important; }
+    body.print-measure .print-col-3 { grid-column: span 3 / span 3 !important; }
+    body.print-measure .print-col-4 { grid-column: span 4 / span 4 !important; }
+    body.print-measure .print-col-5 { grid-column: span 5 / span 5 !important; }
+    body.print-measure .print-col-6 { grid-column: span 6 / span 6 !important; }
+    body.print-measure .print-col-7 { grid-column: span 7 / span 7 !important; }
+    body.print-measure .print-col-8 { grid-column: span 8 / span 8 !important; }
+    body.print-measure .print-br { border-right: 1px solid #000 !important; }
+    body.print-measure .print-bb-0 { border-bottom: 0 !important; }
+    body.print-measure .print-p { padding: 2px 4.5px !important; }
+    body.print-measure .reply-slip-divider { margin: 4px 0 !important; }
+
+    /* =========================================================================
+       PRINT / EXPORT TO PDF STYLES (Full 1-Page Fill, Zero Bottom Dead Space)
        ========================================================================= */
     @page {
       size: letter portrait;
-      margin: 0.2in 0.25in;
+      margin: 0.22in;
     }
 
     @media print {
       html, body {
-        height: auto !important;
+        width: 100% !important;
+        height: 10.50in !important;
         min-height: 0 !important;
+        max-height: 10.52in !important;
+        overflow: hidden !important;
         display: block !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -172,37 +248,148 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .no-print, .print-hide-overflow { display: none !important; }
-      .print-wrapper { padding: 0 !important; margin: 0 !important; display: block !important; }
+      .no-print { display: none !important; }
+      .print-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        width: 100% !important;
+        height: 10.50in !important;
+        max-height: 10.52in !important;
+        overflow: hidden !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
 
-      /* Main Form Locked to Page 1 (Fits Comfortably Within 10.6in Printable Height) */
+      /* Default Full-Page Flex Fill (Expands Stretchable Areas to 10.50in) */
       .form-sheet {
+        display: flex !important;
+        flex-direction: column !important;
         max-width: none !important;
         width: 100% !important;
+        height: 10.50in !important;
+        min-height: 10.50in !important;
         max-height: 10.52in !important;
         overflow: hidden !important;
         padding: 0 !important;
         margin: 0 !important;
         box-shadow: none !important;
         border-radius: 0 !important;
-        font-size: 8.15px !important;
-        line-height: 1.1 !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        font-size: 8.3px !important;
+        line-height: 1.13 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
 
-      /* Compact Header & Section Titles for 1-Page Fit */
-      .print-header-wrap { margin-bottom: 3px !important; }
-      #pghLogoWrap { width: 48px !important; height: 38px !important; }
-      .print-hosp-name { font-size: 12px !important; }
-      .print-hosp-sub { font-size: 8px !important; line-height: 1.08 !important; }
-      .print-form-title { font-size: 10px !important; margin-top: 2px !important; padding: 1px 0 !important; }
-      .pgh-sec-title { font-size: 8.3px !important; }
+      /* Proportional Scale Mode (Used Only When Content Exceeds 10.50in) */
+      .form-sheet.print-scaled {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        transform: scale(var(--print-scale, 1)) !important;
+        transform-origin: top center !important;
+      }
 
-      .form-input, .form-select, .form-textarea {
+      /* Vertical Flex Distribution to Eliminate Bottom Dead Space */
+      .form-sheet:not(.print-scaled) .print-header-wrap,
+      .form-sheet:not(.print-scaled) .pgh-box,
+      .form-sheet:not(.print-scaled) .reply-slip-divider {
+        flex: 0 0 auto !important;
+      }
+      .form-sheet:not(.print-scaled) #mainFormBody {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .form-sheet:not(.print-scaled) #sec3Wrap {
+        flex: 2.2 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .form-sheet:not(.print-scaled) #sec3Body {
+        flex: 1 1 auto !important;
+      }
+      .form-sheet:not(.print-scaled) #sec3LeftCol {
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .form-sheet:not(.print-scaled) #symptomsList {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
+      .form-sheet:not(.print-scaled) #sec3RightTop,
+      .form-sheet:not(.print-scaled) #sec3RightBottom {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .form-sheet:not(.print-scaled) #sec45Row {
+        flex: 1.3 1 auto !important;
+      }
+      .form-sheet:not(.print-scaled) #sec45Row > div {
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .form-sheet:not(.print-scaled) #sec6Wrap {
+        flex: 1.3 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .form-sheet:not(.print-scaled) #pastTbDetails {
+        flex: 1 1 auto !important;
+      }
+      .form-sheet:not(.print-scaled) #sec6aCol {
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .form-sheet:not(.print-scaled) #sec6aCol table {
+        flex: 1 1 auto !important;
+        height: 100% !important;
+      }
+      .form-sheet:not(.print-scaled) #sec6bRemarksWrap {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .form-sheet:not(.print-scaled) #sec9Box {
+        flex: 0.9 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
+      .form-sheet:not(.print-scaled) #replySlipFrame {
+        flex: 0.65 0 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .form-sheet:not(.print-scaled) #sec19Body {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
+      .form-sheet:not(.print-scaled) .print-textarea-mirror {
+        flex: 1 1 auto !important;
+      }
+
+      /* Crisp Hospital Header & Section Titles */
+      .print-header-wrap { margin-bottom: 3px !important; position: relative !important; }
+      .print-form-code { position: absolute !important; top: 0 !important; left: 0 !important; margin: 0 !important; font-size: 7.6px !important; }
+      #pghLogoWrap { width: 48px !important; height: 38px !important; }
+      .print-hosp-name { font-size: 12.2px !important; }
+      .print-hosp-sub { font-size: 7.8px !important; line-height: 1.08 !important; }
+      .print-form-title { font-size: 9.8px !important; margin-top: 2px !important; padding: 1.5px 0 !important; }
+      .pgh-sec-title { font-size: 8.5px !important; }
+
+      .form-input, .form-select {
         background: transparent !important;
         box-shadow: none !important;
-        font-size: 8.15px !important;
+        font-size: 8.3px !important;
         line-height: 1.12 !important;
         padding: 0 2px !important;
         color: #000 !important;
@@ -216,19 +403,20 @@
         border-radius: 0 !important;
         height: 13px !important;
       }
-      .form-textarea {
-        border: none !important;
-        resize: none !important;
-        overflow: hidden !important;
-        padding: 0 !important;
+      .form-textarea { display: none !important; }
+      .print-textarea-mirror {
+        display: block !important;
+        font-size: 8.2px !important;
+        line-height: 1.15 !important;
+        padding: 1px 0 !important;
       }
+      .print-textarea-mirror[data-mirror-for="otherHistory"],
+      .print-textarea-mirror[data-mirror-for="peFindings"] { min-height: 30px !important; }
+      .print-textarea-mirror[data-mirror-for="presentTreatment"],
+      .print-textarea-mirror[data-mirror-for="pastIllness"] { min-height: 24px !important; }
+      .print-textarea-mirror[data-mirror-for="pastRemarks"] { min-height: 46px !important; }
 
-      /* Fixed Print Heights for Textareas (Overflow Moves Automatically to Addendum Page 2) */
-      #otherHistory, #peFindings { height: 34px !important; min-height: 34px !important; max-height: 34px !important; }
-      #presentTreatment, #pastIllness { height: 24px !important; min-height: 24px !important; max-height: 24px !important; }
-      #pastRemarks { height: 52px !important; min-height: 52px !important; max-height: 52px !important; }
-
-      .form-check { gap: 2px !important; }
+      .form-check { gap: 2.5px !important; }
       .form-check input[type="checkbox"] { width: 9.5px !important; height: 9.5px !important; }
 
       .form-input::placeholder, .form-textarea::placeholder { color: transparent !important; }
@@ -251,10 +439,10 @@
       }
       .section-disabled { opacity: 1 !important; }
 
-      /* Tighten Vertical Gaps on Print */
+      /* Balanced Vertical Spacing on Print */
       .form-sheet .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5px !important; }
-      .form-sheet .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75px !important; }
-      .form-sheet table th, .form-sheet table td { padding: 1px 3px !important; font-size: 8px !important; }
+      .form-sheet .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1px !important; }
+      .form-sheet table th, .form-sheet table td { padding: 1.5px 3px !important; font-size: 8.1px !important; }
 
       /* Preserve Multi-Column Form Grids on Print */
       .print-grid-12 { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
@@ -270,46 +458,8 @@
       .print-col-8 { grid-column: span 8 / span 8 !important; }
       .print-br { border-right: 1px solid #000 !important; }
       .print-bb-0 { border-bottom: 0 !important; }
-      .print-p { padding: 2px 4px !important; }
-      .reply-slip-divider { margin: 3.5px 0 !important; }
-
-      /* Inline Continuation Marker on Page 1 */
-      .print-cont-badge.active {
-        display: inline !important;
-        font-weight: 700;
-        font-style: italic;
-        font-size: 7.4px;
-        margin-left: 4px;
-      }
-
-      /* Automatic Page 2 Addendum (Only Rendered When Content Overflows Page 1) */
-      #printAddendum.has-content {
-        display: block !important;
-        break-before: page;
-        page-break-before: always;
-        font-family: Arial, Helvetica, sans-serif;
-        color: #000;
-        font-size: 9.5px;
-        line-height: 1.35;
-      }
-      .addendum-section {
-        border: 1px solid #000;
-        margin-bottom: 7px;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-      .addendum-sec-head {
-        font-weight: 700;
-        font-size: 9.5px;
-        padding: 3px 6px;
-        border-bottom: 1px solid #000;
-        background: #f3f4f6;
-      }
-      .addendum-sec-body {
-        padding: 5px 7px;
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
+      .print-p { padding: 2px 4.5px !important; }
+      .reply-slip-divider { margin: 4px 0 !important; }
     }
   </style>
 </head>
@@ -363,7 +513,7 @@
 
       <!-- HEADER -->
       <div class="relative mb-1.5 print-header-wrap">
-        <div class="text-[8.5px] leading-tight text-left sm:absolute sm:top-0 sm:left-0 mb-1 sm:mb-0 print-hosp-sub">
+        <div class="text-[8.5px] leading-tight text-left sm:absolute sm:top-0 sm:left-0 mb-1 sm:mb-0 print-hosp-sub print-form-code">
           <div class="font-bold">PGH Form No. Q-344050</div>
           <div>Rev. 01, Eff. 17 February 2017</div>
         </div>
@@ -443,7 +593,7 @@
       </div>
 
       <!-- MAIN BORDERED BODY (SECTIONS 1 - 14) -->
-      <div class="pgh-frame">
+      <div id="mainFormBody" class="pgh-frame">
 
         <!-- 1. PATIENT DATA -->
         <div class="p-1.5 print-p pgh-bb space-y-1">
@@ -533,7 +683,6 @@
           <div class="flex items-center justify-between mb-1">
             <div class="pgh-sec-title">
               2. Diagnostic Examination Results: <span class="font-normal italic">(Check those applicable and provide photocopy)</span>
-              <span class="print-cont-badge" data-cont-for="otherLabs">[Additional lab(s) on Addendum — Page 2]</span>
             </div>
             <div class="hidden sm:block text-[9px] font-bold pr-6">Date</div>
           </div>
@@ -620,55 +769,55 @@
         </div>
 
         <!-- 3. HISTORY OF PRESENT ILLNESS & PE FINDINGS -->
-        <div class="pgh-bb">
+        <div id="sec3Wrap" class="pgh-bb">
           <div class="p-1.5 print-p pgh-bb pgh-sec-title">
             3. History of present illness (signs/symptoms), other information and relevant physician findings
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12">
-            <div class="sm:col-span-5 print-col-5 p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
+          <div id="sec3Body" class="grid grid-cols-1 sm:grid-cols-12 print-grid-12">
+            <div id="sec3LeftCol" class="sm:col-span-5 print-col-5 p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
               <div class="font-bold text-[9.5px] mb-1">Signs/symptoms and duration</div>
               <div id="symptomsList" class="space-y-0.5"></div>
             </div>
 
             <div class="sm:col-span-7 print-col-7 flex flex-col">
-              <div class="p-1.5 print-p pgh-bb flex-1 flex flex-col">
+              <div id="sec3RightTop" class="p-1.5 print-p pgh-bb flex-1 flex flex-col">
                 <label for="otherHistory" class="font-bold text-[9.5px] mb-0.5">
                   Other signs/symptoms, duration, any important history <span class="font-normal">(e.g. TB exposure, smoking history, co-existing disease, etc.)</span>
-                  <span class="print-cont-badge" data-cont-for="otherHistory">[Cont. on Addendum]</span>
                 </label>
                 <textarea id="otherHistory" rows="3" class="form-textarea flex-1" placeholder="TB exposure, smoking history, comorbidities, other symptoms..."></textarea>
+                <div class="print-textarea-mirror" data-mirror-for="otherHistory"></div>
               </div>
-              <div class="p-1.5 print-p flex-1 flex flex-col">
+              <div id="sec3RightBottom" class="p-1.5 print-p flex-1 flex flex-col">
                 <label for="peFindings" class="font-bold text-[9.5px] mb-0.5">
                   Important PE findings <span class="font-normal italic">(to be filled-out by a physician)</span>
-                  <span class="print-cont-badge" data-cont-for="peFindings">[Cont. on Addendum]</span>
                 </label>
                 <textarea id="peFindings" rows="3" class="form-textarea flex-1" placeholder="Vital signs, chest/lung exam, lymphadenopathy, pertinent PE findings..."></textarea>
+                <div class="print-textarea-mirror" data-mirror-for="peFindings"></div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- 4 & 5. PRESENT TREATMENT & PAST ILLNESS -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 print-grid-2 pgh-bb">
+        <div id="sec45Row" class="grid grid-cols-1 sm:grid-cols-2 print-grid-2 pgh-bb">
           <div class="p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
             <label for="presentTreatment" class="pgh-sec-title block mb-0.5">
               4. List any treatment taken for the present illness. Give dates medicines were given.
-              <span class="print-cont-badge" data-cont-for="presentTreatment">[Cont. on Addendum]</span>
             </label>
             <textarea id="presentTreatment" rows="2" class="form-textarea" placeholder="Medications taken, dosage, and dates given..."></textarea>
+            <div class="print-textarea-mirror" data-mirror-for="presentTreatment"></div>
           </div>
           <div class="p-1.5 print-p">
             <label for="pastIllness" class="pgh-sec-title block mb-0.5">
               5. History of relevant past illness (PTB and/or other diseases)
-              <span class="print-cont-badge" data-cont-for="pastIllness">[Cont. on Addendum]</span>
             </label>
             <textarea id="pastIllness" rows="2" class="form-textarea" placeholder="Previous PTB, diabetes, hypertension, CKD, HIV, etc..."></textarea>
+            <div class="print-textarea-mirror" data-mirror-for="pastIllness"></div>
           </div>
         </div>
 
         <!-- 6. HISTORY OF PAST ANTI-TB TREATMENT -->
-        <div class="pgh-bb">
+        <div id="sec6Wrap" class="pgh-bb">
           <div id="pastTbHeader" class="p-1.5 print-p pgh-bb flex flex-wrap items-center gap-3">
             <span class="pgh-sec-title">6. History of past anti-TB treatment:</span>
             <label class="form-check"><input type="checkbox" id="pastTbYes" name="pastTbCheck" value="Yes" /><span>Yes</span></label>
@@ -677,7 +826,7 @@
 
           <div id="pastTbDetails" class="grid grid-cols-1 sm:grid-cols-12 print-grid-12">
             <!-- 6a -->
-            <div class="sm:col-span-7 print-col-7 p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
+            <div id="sec6aCol" class="sm:col-span-7 print-col-7 p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
               <div class="font-bold text-[9.2px] mb-1">
                 6a. If Yes, check the anti-TB drugs taken. Indicate the dates, duration of drug intake and treatment outcomes.
               </div>
@@ -704,12 +853,12 @@
                   <label class="form-check"><input type="checkbox" name="pastOutcome" value="Failed" /><span>Failed</span></label>
                   <label class="form-check"><input type="checkbox" name="pastOutcome" value="Not known" /><span>Not known</span></label>
                 </div>
-                <div class="flex flex-col">
+                <div id="sec6bRemarksWrap" class="flex flex-col">
                   <label for="pastRemarks" class="font-bold text-[9px] mb-0.5">
                     Remarks re: past treatment
-                    <span class="print-cont-badge" data-cont-for="pastRemarks">[Cont. on Addendum]</span>
                   </label>
                   <textarea id="pastRemarks" rows="4" class="form-textarea flex-1" placeholder="Facility, ADR, notes..."></textarea>
+                  <div class="print-textarea-mirror" data-mirror-for="pastRemarks"></div>
                 </div>
               </div>
             </div>
@@ -719,10 +868,7 @@
         <!-- 7. DIAGNOSIS / IMPRESSION & PHYSICIAN -->
         <div class="grid grid-cols-1 sm:grid-cols-12 print-grid-12 border-b-2 border-black">
           <div class="sm:col-span-7 print-col-7 p-1.5 print-p border-b sm:border-b-0 sm:border-r border-black print-br print-bb-0">
-            <div class="pgh-sec-title mb-1">
-              7. DIAGNOSIS/IMPRESSION:
-              <span class="print-cont-badge" data-cont-for="dx_impression">[Cont. on Addendum]</span>
-            </div>
+            <div class="pgh-sec-title mb-1">7. DIAGNOSIS/IMPRESSION:</div>
             <div class="flex flex-wrap items-center gap-3 mb-1">
               <label class="form-check font-semibold"><input type="checkbox" id="dx_ptb" /><span>PTB</span></label>
               <label class="form-check font-semibold flex-1 min-w-[160px]">
@@ -780,10 +926,9 @@
         </div>
 
         <!-- 9. TBDC RECOMMENDATIONS -->
-        <div class="p-1.5 print-p pgh-bb space-y-1">
+        <div id="sec9Box" class="p-1.5 print-p pgh-bb space-y-1">
           <div class="pgh-sec-title">
             9. TBDC recommendations <span class="font-normal italic">(please print, use additional pages if necessary)</span>
-            <span class="print-cont-badge" data-cont-for="tbdc_rec_others">[Cont. on Addendum]</span>
           </div>
           <div id="tbdc_cat_group" class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
             <label class="form-check font-semibold"><input type="checkbox" id="tbdc_rx_yes" /><span>Anti-TB treatment</span></label>
@@ -843,7 +988,7 @@
       <div class="reply-slip-divider"></div>
 
       <!-- 15 - 20. REPLY SLIP / INTROP APPROVAL -->
-      <div class="pgh-frame">
+      <div id="replySlipFrame" class="pgh-frame">
         <div class="p-1.5 print-p pgh-bb pgh-sec-title text-center">15. REPLY SLIP/INTROP Approval</div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 print-grid-3 pgh-bb">
@@ -861,7 +1006,7 @@
           </div>
         </div>
 
-        <div class="p-1.5 print-p pgh-bb space-y-1">
+        <div id="sec19Body" class="p-1.5 print-p pgh-bb space-y-1">
           <div class="pgh-sec-title">19. RECOMMENDATION/S <span class="font-normal italic">(check one or two of the following):</span></div>
 
           <div id="rec_pgh_group" class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 pl-1">
@@ -912,9 +1057,6 @@
       </div>
 
     </form>
-
-    <!-- AUTOMATIC PRINT ADDENDUM (PAGE 2 / BACK PAGE — POPULATED ONLY ON OVERFLOW) -->
-    <section id="printAddendum" aria-label="Addendum Page 2"></section>
   </main>
 
   <!-- =========================================================================
@@ -1546,181 +1688,47 @@
       $('btnCloseBanner').addEventListener('click', () => $('validationBanner').classList.add('hidden'));
 
       /* -----------------------------------------------------------------------
-         AUTOMATIC ADDENDUM PAGE 2 GENERATOR (Only When Text / Labs Overflow Page 1)
+         STRICT 1-PAGE FULL-HEIGHT PRINT ENGINE (No Bottom Dead Space, Max 1 Page)
          ----------------------------------------------------------------------- */
-      function escHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      function cleanupAfterPrint() {
+        form.classList.remove('print-scaled', 'print-fill');
+        form.style.removeProperty('--print-scale');
+        form.style.height = '';
+        form.style.minHeight = '';
+        form.style.transform = '';
       }
 
-      // Measure whether multi-line text overflows its exact print box dimensions
-      function textOverflowsBox(text, boxWidthPx, boxHeightPx) {
-        if (!text || !text.trim()) return false;
-        const probe = document.createElement('div');
-        probe.style.cssText = `
-          position:fixed; left:-9999px; top:0; visibility:hidden; pointer-events:none;
-          font-family:Arial,Helvetica,sans-serif; font-size:8.15px; line-height:1.12;
-          width:${boxWidthPx}px; white-space:pre-wrap; word-break:break-word;
-        `;
-        probe.textContent = text;
-        document.body.appendChild(probe);
-        const overflows = probe.scrollHeight > boxHeightPx + 1;
-        probe.remove();
-        return overflows;
-      }
+      function prepareForPrint() {
+        cleanupAfterPrint();
+        syncUI();
 
-      // Measure whether single-line text overflows its exact print input width
-      function lineOverflowsWidth(text, maxWidthPx) {
-        if (!text || !text.trim()) return false;
-        const probe = document.createElement('span');
-        probe.style.cssText = `
-          position:fixed; left:-9999px; top:0; visibility:hidden; pointer-events:none;
-          font-family:Arial,Helvetica,sans-serif; font-size:8.15px; white-space:pre;
-        `;
-        probe.textContent = text;
-        document.body.appendChild(probe);
-        const overflows = probe.offsetWidth > maxWidthPx;
-        probe.remove();
-        return overflows;
-      }
-
-      function cleanupPrintAddendum() {
-        const addendum = $('printAddendum');
-        addendum.classList.remove('has-content');
-        addendum.innerHTML = '';
-        $$('.print-cont-badge.active', form).forEach(el => el.classList.remove('active'));
-        $$('.print-hide-overflow', form).forEach(el => el.classList.remove('print-hide-overflow'));
-      }
-
-      function buildPrintAddendum() {
-        cleanupPrintAddendum();
-        const items = [];
-        const markCont = (key) => {
-          const badge = form.querySelector(`.print-cont-badge[data-cont-for="${key}"]`);
-          if (badge) badge.classList.add('active');
-        };
-
-        // 1. Check Extra Section 2 "Other Labs" (Row 2+ always go to Addendum so Page 1 never expands)
-        const otherRows = $$('.other-lab-row', otherLabsContainer);
-        const extraLabs = [];
-        otherRows.forEach((row, idx) => {
-          if (idx === 0) return;
-          row.classList.add('print-hide-overflow');
-          const chk = row.querySelector('.other-lab-chk').checked;
-          const spec = row.querySelector('.other-lab-spec').value.trim();
-          const txt = row.querySelector('.other-lab-txt').value.trim();
-          const dt = row.querySelector('.other-lab-date').value.trim();
-          if (chk || spec || txt || dt) extraLabs.push({ spec: spec || '(Unspecified Lab)', txt, dt });
+        // Sync every textarea into its wrapping print mirror so all text displays without scrollbars
+        $$('.print-textarea-mirror', form).forEach(mirror => {
+          const src = $(mirror.dataset.mirrorFor);
+          mirror.textContent = src ? src.value : '';
         });
 
-        if (extraLabs.length) {
-          markCont('otherLabs');
-          const rowsHtml = extraLabs.map((l, i) => `
-            <tr>
-              <td style="border:1px solid #000;padding:3px 5px;width:28%;font-weight:600;">${i + 2}. ${escHtml(l.spec)}</td>
-              <td style="border:1px solid #000;padding:3px 5px;white-space:pre-wrap;">${escHtml(l.txt || '—')}</td>
-              <td style="border:1px solid #000;padding:3px 5px;width:15%;white-space:nowrap;">${escHtml(l.dt || '—')}</td>
-            </tr>
-          `).join('');
-          items.push({
-            title: '2. Additional Diagnostic Examination Results (Continued)',
-            html: `<table style="width:100%;border-collapse:collapse;font-size:9px;">
-              <thead>
-                <tr>
-                  <th style="border:1px solid #000;padding:2px 5px;text-align:left;">Test / Exam</th>
-                  <th style="border:1px solid #000;padding:2px 5px;text-align:left;">Result / Remarks</th>
-                  <th style="border:1px solid #000;padding:2px 5px;text-align:left;">Date</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>`
-          });
+        // Measure natural unconstrained height at exact Letter printable width (8.06in)
+        document.body.classList.add('print-measure');
+        const naturalHeight = form.getBoundingClientRect().height;
+        document.body.classList.remove('print-measure');
+
+        // Target 10.50in (1008px at 96dpi) inside 10.56in Letter printable height (0.22in margins)
+        const TARGET_FULL_PAGE_PX = 1008;
+
+        if (naturalHeight > TARGET_FULL_PAGE_PX) {
+          // Content exceeds 1 page: scale proportionally so it fills 100% height on 1 page
+          const scale = Math.max(0.45, TARGET_FULL_PAGE_PX / naturalHeight);
+          form.style.setProperty('--print-scale', scale.toFixed(4));
+          form.classList.add('print-scaled');
+        } else {
+          // Content is shorter than 1 page: expand flex areas cleanly to fill 10.50in top-to-bottom
+          form.classList.add('print-fill');
         }
-
-        // 2. Check Multi-Line Textareas Against Their Fixed Print Heights (768px = 8.0in usable width)
-        const TEXTAREA_CHECKS = [
-          ['otherHistory', '3. Other signs/symptoms, duration, any important history (Continued)', 436, 34],
-          ['peFindings', '3. Important PE findings (Continued)', 436, 34],
-          ['presentTreatment', '4. Treatment taken for the present illness (Continued)', 372, 24],
-          ['pastIllness', '5. History of relevant past illness (Continued)', 372, 24],
-          ['pastRemarks', '6b. Remarks re: past anti-TB treatment (Continued)', 146, 52]
-        ];
-
-        TEXTAREA_CHECKS.forEach(([id, title, w, h]) => {
-          const val = $(id).value;
-          if (textOverflowsBox(val, w, h)) {
-            markCont(id);
-            items.push({ title, text: val });
-          }
-        });
-
-        // 3. Check Long Single-Line Inputs That Might Clip Horizontally on Print
-        const INPUT_CHECKS = [
-          ['patientAddress', '1. Patient Address (Full)', 420],
-          ['contactAddress', '1. Contact Person Address (Full)', 420],
-          ['diag_histo_txt', '2. Tissue/Fluid Histopath/Cytology Report (Full)', 365],
-          ['diag_cxr_txt', '2. Chest X-ray Remarks (Full)', 180],
-          ['dx_eptb_spec', '7. EPTB Specification (Full)', 210],
-          ['dx_impression', '7. Diagnosis / Impression (Full)', 430],
-          ['tbdc_rec_others', '9. TBDC Recommendations — Others (Full)', 340],
-          ['rec_opd_name', '19. Peripheral DOTS Facility Name (Full)', 310],
-          ['rec_opd_addr', '19. Peripheral DOTS Facility Address (Full)', 310],
-          ['rec_others_txt', '19. Reply Slip Recommendations — Others (Full)', 260]
-        ];
-
-        INPUT_CHECKS.forEach(([id, title, maxW]) => {
-          const val = $(id).value.trim();
-          if (lineOverflowsWidth(val, maxW)) {
-            markCont(id);
-            items.push({ title, text: val });
-          }
-        });
-
-        if (!items.length) return; // Everything fits on Page 1 — print strictly 1 page!
-
-        // Build Official Addendum Page 2 Header With Patient Identifiers
-        const fullName = [
-          $('lastName').value.trim(),
-          $('firstName').value.trim(),
-          $('middleName').value.trim()
-        ].filter(Boolean).join(', ').replace(/^([^,]+), ([^,]+), /, '$1, $2 ');
-        const sexVal = $('sexMale').checked ? 'Male' : ($('sexFemale').checked ? 'Female' : '—');
-        const caseNo = $('caseNumber').value.trim() || '—';
-        const ageVal = $('computedAge').value.trim() || '—';
-        const refDate = $('dateOfReferral').value || '—';
-
-        const addendum = $('printAddendum');
-        addendum.innerHTML = `
-          <div style="border-bottom:2px solid #000;padding-bottom:4px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-end;">
-            <div>
-              <div style="font-weight:700;font-size:11.5px;">PHILIPPINE GENERAL HOSPITAL &mdash; INTRA-HOSPITAL TB REFERRAL FORM</div>
-              <div style="font-weight:700;font-size:9.5px;letter-spacing:0.04em;">ADDENDUM / CONTINUATION SHEET (PAGE 2 — BACK)</div>
-            </div>
-            <div style="text-align:right;font-size:8.5px;">
-              <div><strong>PGH Form No. Q-344050</strong></div>
-              <div>Date of Referral: ${escHtml(refDate)}</div>
-            </div>
-          </div>
-
-          <div style="border:1.2px solid #000;padding:4px 7px;margin-bottom:9px;display:grid;grid-template-columns:2.4fr 1fr 1fr;gap:8px;font-size:9px;">
-            <div><strong>Patient Name:</strong> ${escHtml(fullName || '—')}</div>
-            <div><strong>Case No.:</strong> ${escHtml(caseNo)}</div>
-            <div><strong>Age / Sex:</strong> ${escHtml(ageVal)} / ${escHtml(sexVal)}</div>
-          </div>
-
-          ${items.map(item => `
-            <div class="addendum-section">
-              <div class="addendum-sec-head">${escHtml(item.title)}</div>
-              <div class="addendum-sec-body">${item.html ? item.html : escHtml(item.text)}</div>
-            </div>
-          `).join('')}
-        `;
-        addendum.classList.add('has-content');
       }
 
-      window.addEventListener('beforeprint', buildPrintAddendum);
-      window.addEventListener('afterprint', cleanupPrintAddendum);
+      window.addEventListener('beforeprint', prepareForPrint);
+      window.addEventListener('afterprint', cleanupAfterPrint);
 
       /* -----------------------------------------------------------------------
          TOOLBAR ACTIONS
@@ -1733,7 +1741,7 @@
         syncUI();
         const errs = validateForm();
         if (!errs.length) {
-          buildPrintAddendum();
+          prepareForPrint();
           window.print();
         } else {
           openModal(
@@ -1744,7 +1752,7 @@
               {
                 label: 'Print Anyway',
                 primary: false,
-                onClick: () => setTimeout(() => { buildPrintAddendum(); window.print(); }, 150)
+                onClick: () => setTimeout(() => { prepareForPrint(); window.print(); }, 150)
               }
             ]
           );
